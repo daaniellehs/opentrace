@@ -1302,6 +1302,386 @@ FR-011-AC-11:
 - Determine provider-specific human-readable outcome descriptions.
 - Establish which trailing punctuation characters should trigger the corrective suggestion.
 
+### 5.3 Bibliographic Metadata Retrieval
+
+#### FR-012: Bibliographic Metadata Retrieval
+
+**Description:** The system shall retrieve supported bibliographic metadata associated with an identified publication.
+
+**Rationale:** Bibliographic metadata provides the context necessary for users to identify the publication and interpret its associated open science evidence.
+
+**Traceability:** UC-001, UC-001-AF-01, UC-003.
+
+**Priority:** Must have.
+
+**Dependencies:** FR-008, FR-009, FR-010.
+
+**Verification Method:** Integration testing and functional testing.
+
+**Supported metadata fields:**
+
+- DOI.
+- Publication title.
+- Authors, including their original authorship order.
+- Publication year.
+- Abstract.
+- Journal or publication venue.
+- Publication type.
+
+**Retrieval rules:**
+
+- Retrieve metadata only from records that can be reliably associated with the identified publication.
+- Prioritize metadata associated with the authoritative publication record.
+- Reuse previously retrieved bibliographic metadata where appropriate.
+- Retrieve additional bibliographic metadata when required fields remain unavailable.
+- Do not require all supported fields to be available for publication profile generation.
+
+**Acceptance Criteria:**
+
+FR-012-AC-01:
+
+- Given publication identity has been established,
+- When bibliographic metadata retrieval begins,
+- Then the system attempts to obtain the supported metadata fields.
+
+FR-012-AC-02:
+
+- Given bibliographic metadata was already obtained during publication identification,
+- When bibliographic metadata retrieval begins,
+- Then the system reuses eligible previously retrieved metadata.
+
+FR-012-AC-03:
+
+- Given an authoritative publication record is accessible,
+- When bibliographic metadata is retrieved,
+- Then the system prioritizes information associated with that record.
+
+FR-012-AC-04:
+
+- Given a retrieved publication record contains an ordered list of authors,
+- When bibliographic metadata is processed,
+- Then the original authorship order is preserved.
+
+FR-012-AC-05:
+
+- Given publication identity has been established but some bibliographic metadata fields are unavailable,
+- When metadata retrieval concludes,
+- Then publication profile generation may proceed.
+
+**Outstanding Feasibility Considerations:**
+
+- Identify accessible sources of authoritative publication metadata.
+- Determine how authoritative publication records can be identified.
+- Investigate metadata availability across publication types.
+- Investigate restrictions associated with retrieving and displaying abstracts.
+- Determine appropriate fallback metadata providers.
+
+
+#### FR-013: Metadata Standardization
+
+**Description:** The system shall convert retrieved bibliographic metadata into a consistent internal representation while preserving its original meaning.
+
+**Rationale:** External information providers may use different field names, data types, structures, and terminology to represent equivalent information.
+
+**Traceability:** UC-001, UC-003.
+
+**Priority:** Must have.
+
+**Dependencies:** FR-012.
+
+**Verification Method:** Unit testing and integration testing.
+
+**Standardization rules:**
+
+- Map provider-specific metadata fields to the corresponding internal metadata fields.
+- Convert metadata values into their expected internal data types where appropriate.
+- Preserve the original meaning of retrieved information.
+- Preserve authorship order.
+- Standardize publication type terminology only when the meanings of the respective categories are demonstrably equivalent.
+- Do not infer missing metadata values during standardization.
+- Temporarily retain original retrieved metadata alongside its standardized representation.
+- Do not require permanent storage of the original or standardized metadata.
+
+**Acceptance Criteria:**
+
+FR-013-AC-01:
+
+- Given different providers use different field names for equivalent metadata,
+- When standardization is performed,
+- Then equivalent fields are mapped to the same internal metadata field.
+
+FR-013-AC-02:
+
+- Given a retrieved metadata value uses a different but compatible data type,
+- When standardization is performed,
+- Then the value is converted into the expected internal data type without changing its meaning.
+
+FR-013-AC-03:
+
+- Given a retrieved author list has an established authorship order,
+- When standardization is performed,
+- Then the original authorship order is preserved.
+
+FR-013-AC-04:
+
+- Given equivalent publication type categories are retrieved from different providers,
+- When standardization is performed,
+- Then equivalent categories are mapped to a consistent internal category.
+
+FR-013-AC-05:
+
+- Given a publication type cannot be reliably mapped to a standardized category,
+- When standardization is performed,
+- Then the system does not assign an unsupported category.
+
+FR-013-AC-06:
+
+- Given bibliographic metadata has been standardized,
+- When the current search remains active,
+- Then the original retrieved metadata remains internally available alongside its standardized representation.
+
+**Outstanding Feasibility Considerations:**
+
+- Define the internal bibliographic metadata schema.
+- Establish provider-specific field mappings.
+- Establish publication type mappings.
+- Determine appropriate metadata formatting and type conversion rules.
+
+
+#### FR-014: Metadata Consolidation
+
+**Description:** The system shall consolidate available bibliographic metadata into a single publication record while preserving the provenance of each included field.
+
+**Rationale:** A consolidated publication record provides users with coherent bibliographic information without requiring them to inspect multiple external records.
+
+**Traceability:** UC-001, UC-001-AF-01, UC-001-AF-03, UC-003.
+
+**Priority:** Must have.
+
+**Dependencies:** FR-012, FR-013.
+
+**Verification Method:** Unit testing, integration testing, and functional testing.
+
+**Consolidation rules:**
+
+- Prioritize information associated with the authoritative publication record.
+- Consult additional eligible metadata providers when authoritative metadata is inaccessible or supported fields remain unavailable.
+- Reuse eligible metadata obtained during other retrieval operations.
+- Combine complementary information at the field level.
+- Do not overwrite available metadata values with missing values.
+- Treat the author list as a single ordered metadata field.
+- Do not combine individual authors from different author lists.
+- Retain the source of each included metadata field.
+- Retain contradictory metadata encountered during ordinary retrieval according to FR-016.
+- Do not actively retrieve redundant bibliographic metadata solely to identify potential contradictions.
+
+**Acceptance Criteria:**
+
+FR-014-AC-01:
+
+- Given the authoritative publication record provides the supported metadata fields,
+- When metadata consolidation is performed,
+- Then the system uses the available authoritative metadata.
+
+FR-014-AC-02:
+
+- Given authoritative publication metadata is incomplete or inaccessible,
+- When another eligible metadata provider is available,
+- Then the system may retrieve supplementary bibliographic metadata.
+
+FR-014-AC-03:
+
+- Given complementary metadata is available from eligible verified publication records,
+- When consolidation is performed,
+- Then the system combines the available metadata at the field level.
+
+FR-014-AC-04:
+
+- Given an existing metadata field contains a value and another record provides no value for that field,
+- When consolidation is performed,
+- Then the existing metadata value is preserved.
+
+FR-014-AC-05:
+
+- Given different providers return author lists for the same publication,
+- When consolidation is performed,
+- Then the system treats each author list as a single ordered field without combining individual authors across lists.
+
+FR-014-AC-06:
+
+- Given bibliographic metadata has been consolidated,
+- When consolidation concludes,
+- Then the source associated with each included metadata field remains available.
+
+FR-014-AC-07:
+
+- Given all supported metadata fields have been obtained,
+- When no other retrieval requirement necessitates additional bibliographic metadata,
+- Then the system does not initiate additional requests solely to identify contradictory metadata.
+
+**Outstanding Feasibility Considerations:**
+
+- Establish the criteria for identifying authoritative metadata.
+- Establish the priority order of fallback metadata providers.
+- Determine how field-level provenance will be represented internally.
+
+
+#### FR-015: Missing and Incomplete Metadata
+
+**Description:** The system shall preserve available bibliographic metadata and explicitly communicate unavailable metadata fields.
+
+**Rationale:** Bibliographic metadata may be incomplete because information is not supplied by external providers or because retrieval is unsuccessful. Missing information should not prevent users from inspecting otherwise available publication information.
+
+**Traceability:** UC-001-AF-01, UC-001-EF-03, UC-001-EF-05, UC-003.
+
+**Priority:** Must have.
+
+**Dependencies:** FR-012, FR-013, FR-014.
+
+**Verification Method:** Functional testing and user interface inspection.
+
+**Handling rules:**
+
+- Preserve all eligible successfully retrieved bibliographic metadata.
+- Do not invent, estimate, or infer missing bibliographic information.
+- Allow publication profile generation when publication identity has been established despite incomplete bibliographic metadata.
+- Distinguish unavailable information from information that could not be retrieved because of technical failures or access restrictions.
+- Display every supported bibliographic metadata field, regardless of availability.
+- Display field-specific placeholders when metadata is unavailable.
+- Provide detailed explanations of metadata availability and retrieval limitations in the expandable bibliographic metadata sources section.
+
+**Example placeholders:**
+
+- Title unavailable.
+- Authors unavailable.
+- Publication year unavailable.
+- Abstract unavailable.
+- Journal or publication venue unavailable.
+- Publication type unavailable.
+
+**Acceptance Criteria:**
+
+FR-015-AC-01:
+
+- Given publication identity has been established and one or more bibliographic metadata fields are unavailable,
+- When the publication profile is generated,
+- Then the system retains all available eligible metadata.
+
+FR-015-AC-02:
+
+- Given a bibliographic metadata field remains unavailable,
+- When metadata processing concludes,
+- Then the system does not generate an inferred or estimated replacement value.
+
+FR-015-AC-03:
+
+- Given publication identity has been established despite incomplete bibliographic metadata,
+- When publication profile generation begins,
+- Then missing metadata does not independently prevent profile generation.
+
+FR-015-AC-04:
+
+- Given a supported bibliographic metadata field has no available value,
+- When the publication profile is displayed,
+- Then the field remains represented through an appropriate field-specific placeholder.
+
+FR-015-AC-05:
+
+- Given a metadata field is unavailable from successfully consulted providers,
+- When the user inspects the bibliographic metadata sources section,
+- Then the system communicates that the information was not available from those providers.
+
+FR-015-AC-06:
+
+- Given technical failures or access restrictions prevented metadata retrieval,
+- When the user inspects the bibliographic metadata sources section,
+- Then the applicable retrieval limitations are communicated.
+
+FR-015-AC-07:
+
+- Given a publication profile contains incomplete bibliographic metadata,
+- When the profile is initially displayed,
+- Then detailed explanations of missing information remain within the initially collapsed bibliographic metadata sources section.
+
+
+#### FR-016: Contradictory Bibliographic Metadata
+
+**Description:** The system shall handle contradictory bibliographic metadata encountered during ordinary information retrieval without unnecessarily complicating the main publication profile.
+
+**Rationale:** External providers may return differing metadata values for the same publication. Prioritizing authoritative metadata supports coherent presentation while retaining contradictory information preserves transparency.
+
+**Traceability:** UC-001-AF-03, UC-003.
+
+**Priority:** Must have.
+
+**Dependencies:** FR-009, FR-013, FR-014.
+
+**Verification Method:** Unit testing, functional testing, and user interface inspection.
+
+**Conflict handling rules:**
+
+- Do not actively consult additional bibliographic metadata providers solely to identify contradictions.
+- Distinguish equivalent standardized values from genuinely conflicting values.
+- Prioritize the value associated with the authoritative publication record.
+- Where authoritative metadata is unavailable, select the preferred value according to the established fallback provider priority.
+- Retain conflicting values and their associated provenance.
+- Display the preferred value within the main publication profile.
+- Display a warning icon and explanatory text indicating the presence of conflicting metadata.
+- Present competing values within the expandable bibliographic metadata sources section.
+- Identify the preferred value and its associated source.
+- Do not represent a preferred value as independently verified solely because its source has priority.
+- Do not attempt to independently resolve bibliographic metadata contradictions within the MVP.
+
+**Acceptance Criteria:**
+
+FR-016-AC-01:
+
+- Given different retrieved metadata representations are equivalent after standardization,
+- When the metadata values are compared,
+- Then the system does not classify the equivalent values as contradictory.
+
+FR-016-AC-02:
+
+- Given conflicting metadata values are encountered during ordinary retrieval and an authoritative value is available,
+- When metadata consolidation is performed,
+- Then the authoritative value is selected as the preferred value.
+
+FR-016-AC-03:
+
+- Given conflicting metadata values are encountered and no authoritative value is available,
+- When metadata consolidation is performed,
+- Then the preferred value is selected according to the established fallback provider priority.
+
+FR-016-AC-04:
+
+- Given contradictory bibliographic metadata has been identified,
+- When metadata consolidation concludes,
+- Then the conflicting values and their associated sources remain available.
+
+FR-016-AC-05:
+
+- Given a bibliographic metadata field contains conflicting values,
+- When the publication profile is displayed,
+- Then the preferred value is displayed alongside a conflict warning.
+
+FR-016-AC-06:
+
+- Given contradictory metadata is associated with a publication profile,
+- When the user expands the bibliographic metadata sources section,
+- Then the competing values and their respective sources are displayed.
+
+FR-016-AC-07:
+
+- Given a preferred metadata value has been selected according to source priority,
+- When the user inspects its provenance,
+- Then the system identifies the preferred value without implying that the contradiction has been independently resolved.
+
+**Outstanding Feasibility Considerations:**
+
+- Establish criteria for distinguishing equivalent metadata from contradictory metadata.
+- Establish appropriate handling of differing publication dates and publication years.
+- Determine how authoritative publication records and fallback provider priorities will be identified.
+
 ## 6. Assumptions and Constraints
 ### Preliminary Open Science Indicator Selection
 
