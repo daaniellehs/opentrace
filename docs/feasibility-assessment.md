@@ -58,11 +58,41 @@ representative coverage or information accuracy.
 
 ### 3.6 Europe PMC
 
-Pending investigation.
+### 3.6 Europe PMC
+
+- Matching publication records identified for 7 of 12 publications.
+- Abstracts available for 7 of 12 publications.
+- PMCIDs identified for 3 publications.
+- No successful full-text XML retrieval.
+- Two XML requests resulted in timeouts.
+- One XML request returned HTTP 503.
+- Temporary service failures prevent definitive conclusions
+  about full-text availability.
+
+Preliminary recommendation: defer Europe PMC integration
+due to limited demonstrated benefits in the experimental sample
+and additional implementation complexity.
 
 ### 3.7 OSF
 
-Pending investigation.
+### 3.7 OSF
+
+- Public registration metadata successfully retrieved.
+- Registration type, timestamp, and registration responses
+  available.
+- Original research project identified through the
+  registered_from relationship.
+- Project file listings successfully retrieved.
+- Different resource types require different API endpoints.
+- File names alone are insufficient to establish the nature
+  or completeness of shared research outputs.
+
+The experiment demonstrates the feasibility of retrieving
+registration evidence and discovering associated research
+outputs through identified OSF links.
+
+Independent verification of preregistration timing and
+advanced classification of repository contents are deferred.
 
 ## 4. Preliminary Design Decisions
 
@@ -94,4 +124,31 @@ require comprehensive solutions within the MVP:
 
 ## 6. Final Recommendations
 
-Pending completion of the feasibility assessment.
+Based on the feasibility experiments, the following
+information sources and retrieval mechanisms are recommended
+for the MVP:
+
+- OpenAlex as the primary source of bibliographic metadata,
+  open access information, preprint discovery, and manuscript
+  locations.
+- Crossref as a fallback metadata provider and potential
+  supplementary evidence source.
+- OSF for retrieving registration evidence and information
+  about associated research outputs.
+- PDF text extraction using pypdf when an accessible,
+  eligible manuscript is identified.
+
+Europe PMC, publisher-specific API integrations, and additional
+repository integrations are deferred to future versions.
+
+The MVP will prioritize conservative evidence identification
+and transparent communication of retrieval limitations over
+comprehensive coverage.
+
+The experiments demonstrate technical feasibility for several
+core functionalities but do not establish comprehensive
+indicator coverage or the accuracy of automated classifications.
+
+The resulting architecture should accommodate future
+information sources without requiring substantial changes
+to the core application.

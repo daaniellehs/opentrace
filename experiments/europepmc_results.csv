@@ -1,0 +1,13 @@
+doi,record_found,abstract_available,pmcid,xml_status_code,xml_retrieved,body_available,body_characters,error
+10.1016/j.chbr.2024.100410,False,False,,,False,False,0,No matching publication found
+10.1080/01691864.2026.2761700,False,False,,,False,False,0,No matching publication found
+10.1007/s11292-026-09803-y,False,False,,,False,False,0,No matching publication found
+10.1177/21582440261519012,False,False,,,False,False,0,No matching publication found
+10.1111/bjop.12700,True,True,,,False,False,0,No PMCID available
+10.1371/journal.pone.0281086,True,True,PMC10019715,,False,False,0,"HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)"
+10.7554/eLife.73430,True,True,PMC8651290,,False,False,0,"HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)"
+10.1177/2515245918810225,False,False,,,False,False,0,No matching publication found
+10.1073/pnas.1708274114,True,True,PMC5856500,503,False,False,0,503 Server Error: Service Temporarily Unavailable for url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5856500/fullTextXML
+10.1146/annurev-psych-122216-011836,True,True,,,False,False,0,No PMCID available
+10.1126/science.aac4716,True,True,,,False,False,0,No PMCID available
+10.1177/0956797611417632,True,True,,,False,False,0,No PMCID available
