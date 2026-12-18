@@ -93,10 +93,11 @@ Report “not found” only when all eligible identification providers successfu
 
 | ID | Requirement: The system shall… | Traceability | Priority |
 |---|---|---|---|
-| FR-012 | Retrieve DOI, title, ordered authors, publication year, abstract, journal or venue, and publication type. | UC-001, UC-001-AF-01 | Must |
+| FR-012 | Retrieve DOI, title, ordered authors, publication year, journal or venue, and publication type. | UC-001, UC-001-AF-01 | Must |
+| FR-053 | Retrieve the publication abstract where available. | UC-001, UC-001-AF-01 | Should |
 | FR-013 | Standardize compatible metadata without changing meaning, retaining original values during the current search. | UC-001 | Must |
 | FR-014 | Prefer authoritative publication metadata, reuse existing information and consult fallback providers only for missing or inaccessible fields; retain field sources. | UC-001, UC-001-AF-01 | Must |
-| FR-015 | Display every supported field, using field-specific placeholders and explaining unavailable or unsuccessfully retrieved information in collapsed source details. | UC-001-AF-01 | Must |
+| FR-015 | Display every implemented metadata field, using field-specific placeholders and explaining unavailable or unsuccessfully retrieved information in collapsed source details. | UC-001-AF-01 | Must |
 | FR-016 | If contradictory metadata is encountered, display the authoritative or preferred fallback value with a warning and retain competing values and sources in the collapsed details. | UC-001 | Should |
 
 Do not merge individual authors across lists, overwrite valid values with missing ones, invent metadata, or actively seek redundant bibliographic records solely to discover conflicts. Do not equate source priority with independent verification. Missing metadata does not prevent a profile once identity is established.
