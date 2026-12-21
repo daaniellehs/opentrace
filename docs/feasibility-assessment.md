@@ -129,6 +129,42 @@ The experiment demonstrated the feasibility of retrieving
 registration evidence and discovering associated research
 outputs through identified OSF links.
 
+### 3.8 Operational Constraints
+
+The investigated information providers were assessed with
+respect to cost, authentication requirements, rate limits,
+and access restrictions.
+
+| Provider | Cost | Authentication | Rate limits |
+|---|---|---|---|
+| [OpenAlex][1] | Free individual DOI lookups | Optional API key | 10 requests/s anonymously, 30 requests/s with a free key |
+| [Crossref][2] | Free public metadata | Optional contact email | 5 to 10 single-record requests/s |
+| [OSF][3] | Free public resources | None for tested public resources | Unconfirmed |
+| [Europe PMC][4] | Public API access | None for tested requests | Unconfirmed |
+| [Elsevier][5] | Entitlement-dependent | Required for full-text API access | Rate limiting observed |
+
+Provider documentation was consulted on December 21, 2026.
+
+The experiments identified the following access restrictions:
+
+- Automated manuscript retrieval may be restricted despite
+  open access publication status.
+- External services may impose request rate limits.
+- Full-text retrieval may require additional authentication
+  or access entitlements.
+- Repository content may be private, restricted, or embargoed.
+- External services may become temporarily unavailable.
+
+The MVP will prioritize publicly accessible resources and
+services that do not require paid subscriptions.
+
+Where necessary, application-level credentials will be
+managed securely without requiring users to authenticate
+with external information providers.
+
+The application will respect access restrictions, provider
+rate limits, and temporary service unavailability.
+
 ## 4. Selected Technical Approach
 
 ### 4.1 Information Sources
@@ -254,3 +290,18 @@ while minimizing unnecessary implementation complexity.
 The feasibility assessment supports progression to software
 architecture and implementation, subject to the documented
 limitations and scope decisions.
+
+
+## 7. References
+
+- [OpenAlex API documentation][1]
+- [Crossref REST API rate limits][2]
+- [OSF API documentation][3]
+- [Europe PMC RESTful Web Service][4]
+- [Elsevier Article Retrieval API][5]
+
+[1]: https://help.openalex.org/api/authentication/
+[2]: https://www.crossref.org/blog/announcing-changes-to-rest-api-rate-limits/
+[3]: https://developer.osf.io/
+[4]: https://europepmc.org/RestfulWebService
+[5]: https://dev.elsevier.com/documentation/ArticleRetrievalAPI.wadl
