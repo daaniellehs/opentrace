@@ -224,24 +224,28 @@ Won't means excluded from the current release, not necessarily from future relea
 | FR-051 | Journal-level open science policy assessment | Won't |
 | FR-052 | Research quality and reproducibility assessment | Won't |
 
-## 6. Outstanding feasibility questions
+## 6. Implementation Considerations
 
-The following questions must be investigated before finalizing the implementation scope and software architecture.
+The technical feasibility assessment established the availability
+of suitable information providers and retrieval mechanisms for
+the MVP.
 
-| Area | Questions to investigate |
-|---|---|
-| Publication identification | Which providers can reliably identify publications using DOIs? How can publication identity be verified? |
-| Provider eligibility | Which sources offer free access, acceptable usage conditions, sufficient rate limits, and permission to retrieve and display information without requiring users to obtain API keys, subscriptions, or institutional access? |
-| Open science evidence | Which sources provide publication-specific evidence for each of the seven intended indicators? |
-| Manuscript extraction | Can publicly accessible final publications be inspected reliably using rule-based extraction? |
-| Research output verification | Can associated research outputs, their accessibility, file listings, and registration timing be reliably established? |
-| Evidence classification | Which indicator-specific rules can distinguish reported adoption, verified adoption, non-adoption, missing evidence, retrieval limitations, and contradictions? |
-| Bibliographic metadata | Which metadata fields are available? How should differences in field structures, publication years, and publication types be handled? Can abstracts be retrieved and displayed? |
-| DOI processing | What syntax, URL encoding, leading punctuation, and multiple DOI detection rules are appropriate? |
-| Reliability | What request timeouts, retry delays, rate limits, and diagnostic information are appropriate? |
+Implementation will follow the recommendations documented in
+[Technical Feasibility Assessment](feasibility-assessment.md).
 
-These questions will be addressed through documentation reviews and small, focused technical experiments (technical spikes).
+The following considerations will be addressed during
+architecture and implementation:
 
-Given the educational purpose of OpenTrace, free and publicly accessible information sources shall be prioritized. Free API keys managed internally are acceptable, provided they are stored securely and never exposed to users or committed to the repository.
+- DOI validation and normalization.
+- External API integration and response validation.
+- Metadata normalization and relational data modeling.
+- Evidence identification and classification.
+- Data provenance and source traceability.
+- Conditional manuscript and repository retrieval.
+- Error handling, timeouts, and rate limiting.
 
-The intended MVP scope may be revised based on the feasibility assessment.
+Technical implementation decisions will be documented
+separately in the software architecture documentation.
+
+Advanced evidence interpretation and independent methodological
+validation remain outside the MVP scope.
