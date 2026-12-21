@@ -3,60 +3,102 @@
 ## 1. Purpose
 
 This assessment investigates the technical feasibility of the
-OpenTrace MVP and informs the selection of information sources,
-retrieval mechanisms, and software architecture.
+OpenTrace minimum viable product (MVP) and informs the selection
+of information sources, retrieval mechanisms, and software
+architecture.
+
+The assessment focuses on identifying a technically achievable
+approach to retrieving and presenting publicly available evidence
+of open science practices within the available development time.
 
 ## 2. Experimental Approach
 
 A purposive sample of 12 publications from different publishers
-was used to investigate metadata availability, open science
-evidence retrieval, and manuscript accessibility.
+was used to investigate bibliographic metadata availability,
+open science evidence retrieval, and manuscript accessibility.
+
+Additional experiments were conducted on individual publications
+and associated research repositories to investigate specific
+retrieval mechanisms.
+
+The experiments were implemented in Python and are maintained
+in the `experiments/` directory.
 
 The experiments are exploratory and do not establish
-representative coverage or information accuracy.
+representative coverage, information accuracy, or the validity
+of automated open science classifications.
 
 ## 3. Experimental Findings
 
 ### 3.1 Crossref
 
 - Successful retrieval for 12 of 12 publications.
-- All mandatory bibliographic metadata fields available.
+- All mandatory bibliographic metadata fields available
+  for all publications.
 - Abstracts available for 10 of 12 publications.
-- Open access licenses and full-text links may be available.
-- Associated research outputs are not consistently identified.
+- Licensing information and full-text links available
+  for the individually investigated publication.
+- Associated research outputs were not consistently
+  identifiable through the retrieved metadata.
 
 ### 3.2 Publisher API
 
-- Elsevier returned publication metadata and explicit open
-  access information through an XML response.
+The Elsevier API was investigated using a single publication.
+
+- Publication metadata and explicit open access information
+  were successfully retrieved through an XML response.
 - The response did not contain the full manuscript.
 - Rate limiting was encountered.
+
+Publisher-specific integrations introduce additional dependencies
+and retrieval mechanisms that may vary between publishers.
 
 ### 3.3 OpenAlex
 
 - Successful retrieval for 12 of 12 publications.
-- All mandatory bibliographic metadata fields available.
+- All mandatory bibliographic metadata fields available
+  for all publications.
 - Abstracts available for 11 of 12 publications.
 - Open access classifications available for all publications.
 - Potential preprints identified for 6 publications.
-- Published PDF links identified for 9 publications.
+- PDF links classified as published versions identified
+  for 9 publications.
+- An associated OSF registration link was identified
+  within the abstract of an individually investigated publication.
+
+OpenAlex demonstrated the broadest coverage of the information
+required by the MVP among the investigated metadata providers.
 
 ### 3.4 PDF Retrieval
+
+The first available published-version PDF link was tested
+for each eligible publication.
 
 - Three of nine identified PDF links returned PDF content.
 - Four requests returned HTTP 403 responses.
 - Two requests returned HTML instead of PDF content.
-- Open access status does not guarantee programmatic access.
+- Three publications had no identified published-version PDF link.
+
+The findings demonstrate that open access status does not
+guarantee programmatic manuscript accessibility.
 
 ### 3.5 PDF Text Extraction
 
-- Text was successfully extracted from all three accessible PDFs.
+PDF text extraction was investigated using the Python library
+`pypdf`.
+
+- Readable text was successfully extracted from all three
+  accessible PDFs.
 - Keyword searches identified potentially relevant terminology
   and repository links.
-- Keyword occurrences alone cannot establish adoption.
-- External manuscript version classifications may be ambiguous.
+- Keyword occurrences alone were insufficient to establish
+  adoption of an open science practice.
+- Manuscript version classifications provided by external
+  information sources may be ambiguous.
 
-### 3.6 Europe PMC
+PDF text extraction was technically feasible for the accessible
+documents, although extraction completeness and accuracy were
+not independently validated.
 
 ### 3.6 Europe PMC
 
@@ -66,89 +108,149 @@ representative coverage or information accuracy.
 - No successful full-text XML retrieval.
 - Two XML requests resulted in timeouts.
 - One XML request returned HTTP 503.
-- Temporary service failures prevent definitive conclusions
-  about full-text availability.
 
-Preliminary recommendation: defer Europe PMC integration
-due to limited demonstrated benefits in the experimental sample
-and additional implementation complexity.
+Temporary service failures prevent definitive conclusions about
+full-text availability. The experiment demonstrated limited
+additional benefits within the experimental sample.
 
-### 3.7 OSF
+### 3.7 Open Science Framework (OSF)
 
-### 3.7 OSF
+The OSF API was investigated using a registration link identified
+through publication metadata retrieved from OpenAlex.
 
 - Public registration metadata successfully retrieved.
-- Registration type, timestamp, and registration responses
-  available.
+- Registration type, timestamp, and registration responses available.
 - Original research project identified through the
-  registered_from relationship.
-- Project file listings successfully retrieved.
-- Different resource types require different API endpoints.
-- File names alone are insufficient to establish the nature
-  or completeness of shared research outputs.
+  `registered_from` relationship.
+- Associated project file listings successfully retrieved.
+- Different OSF resource types required different API endpoints.
 
-The experiment demonstrates the feasibility of retrieving
+The experiment demonstrated the feasibility of retrieving
 registration evidence and discovering associated research
 outputs through identified OSF links.
 
-Independent verification of preregistration timing and
-advanced classification of repository contents are deferred.
+## 4. Selected Technical Approach
 
-## 4. Preliminary Design Decisions
+### 4.1 Information Sources
 
-- Prioritize publicly accessible information sources.
-- Prefer general scholarly information services over
-  publisher-specific integrations.
-- Consider OpenAlex as the primary metadata provider.
-- Retrieve manuscript content conditionally upon accessibility.
-- Use conservative, rule-based evidence identification.
-- Preserve distinctions between reported and verified adoption.
-- Communicate retrieval failures and uncertainty explicitly.
+The following information sources and retrieval mechanisms
+are selected for the MVP.
+
+| Source | Purpose | Priority |
+|---|---|---|
+| OpenAlex | Bibliographic metadata, open access status, preprint discovery, and manuscript locations | Primary |
+| OSF | Registration evidence and associated research outputs | Conditional |
+| PDF extraction (`pypdf`) | Identification of manuscript-based evidence | Conditional |
+| Crossref | Fallback bibliographic metadata retrieval | Optional |
+
+Conditional retrieval depends on the availability and
+accessibility of the relevant information sources.
+
+Crossref integration may be implemented if development
+time permits.
+
+### 4.2 Retrieval Strategy
+
+The MVP will follow the following retrieval sequence:
+
+1. Validate and normalize the submitted DOI.
+2. Retrieve publication metadata from OpenAlex.
+3. Identify available open access information, potential
+   preprints, manuscript locations, and repository links.
+4. Retrieve accessible and eligible published manuscripts
+   where available.
+5. Identify relevant open science statements and repository
+   links using straightforward rule-based procedures.
+6. Retrieve publicly accessible OSF information when relevant
+   links are identified.
+7. Consolidate and present the retrieved evidence.
+
+Unsuccessful retrieval from an individual information source
+should not prevent the presentation of information successfully
+retrieved from other sources.
+
+### 4.3 Evidence Handling
+
+The MVP will:
+
+- Rely on publicly accessible and traceable information.
+- Distinguish reported adoption from verified adoption.
+- Require explicit evidence before indicating non-adoption.
+- Preserve and communicate conflicting evidence.
+- Distinguish missing evidence from unsuccessful retrieval.
+- Provide references to the original information sources.
+- Avoid inferring adoption from isolated keyword occurrences
+  or ambiguous file names.
 - Respect external access restrictions and rate limits.
 
-These decisions remain preliminary until the feasibility
-assessment is completed.
+The assessment of individual indicators will remain conditional
+on the availability of sufficient evidence.
 
 ## 5. Limitations and Deferred Development
 
-The following challenges have been identified but do not
-require comprehensive solutions within the MVP:
+### 5.1 Known Limitations
+
+The following limitations have been identified:
+
+- Incomplete or inconsistent metadata supplied by external
+  information providers.
+- Limited programmatic accessibility of published manuscripts.
+- Dependence on external service availability and rate limits.
+- Variability in manuscript formatting and repository structures.
+- Limited contextual interpretation through rule-based
+  identification.
+- Dependence on discoverable links between publications
+  and associated research outputs.
+
+These limitations may reduce evidence coverage and will be
+communicated transparently where relevant.
+
+### 5.2 Deferred Development
+
+The following functionality is deferred to future versions:
 
 - Advanced contextual interpretation of manuscript content.
-- Independent validation of ambiguous manuscript versions.
 - Natural language processing for evidence extraction.
+- Independent verification of preregistration timing relative
+  to data collection and analysis.
+- Independent validation of ambiguous manuscript versions.
 - Optical character recognition for scanned manuscripts.
-- Detailed classification of repository contents.
-- Integration with additional publishers and repositories.
+- Advanced classification of repository contents.
+- Integration with Europe PMC.
+- Publisher-specific API integrations.
+- Integration with additional research repositories.
 - Systematic validation of assessment accuracy and completeness.
 
-## 6. Final Recommendations
+These extensions may be reconsidered following completion
+of the MVP.
 
-Based on the feasibility experiments, the following
-information sources and retrieval mechanisms are recommended
-for the MVP:
+## 6. Feasibility Conclusion
 
-- OpenAlex as the primary source of bibliographic metadata,
-  open access information, preprint discovery, and manuscript
-  locations.
-- Crossref as a fallback metadata provider and potential
-  supplementary evidence source.
-- OSF for retrieving registration evidence and information
-  about associated research outputs.
-- PDF text extraction using pypdf when an accessible,
-  eligible manuscript is identified.
+The experiments demonstrate that the core information retrieval
+and evidence presentation objectives of OpenTrace are technically
+feasible within a restricted MVP scope.
 
-Europe PMC, publisher-specific API integrations, and additional
-repository integrations are deferred to future versions.
+OpenAlex provides a suitable primary information source,
+supplemented by conditional OSF integration and PDF text
+extraction.
 
-The MVP will prioritize conservative evidence identification
-and transparent communication of retrieval limitations over
-comprehensive coverage.
+The principal technical limitation is the availability and
+accessibility of publication-specific evidence. Comprehensive
+coverage of all open science indicators cannot be guaranteed.
 
-The experiments demonstrate technical feasibility for several
-core functionalities but do not establish comprehensive
-indicator coverage or the accuracy of automated classifications.
+The MVP will prioritize:
 
-The resulting architecture should accommodate future
-information sources without requiring substantial changes
-to the core application.
+- Functional end-to-end DOI retrieval.
+- Transparent presentation of available evidence.
+- Straightforward and maintainable implementation.
+- Reliable handling of incomplete information and retrieval
+  failures.
+- Automated testing and reproducible development.
+- A deployable application within the available development time.
+
+The software architecture should support future extensions
+while minimizing unnecessary implementation complexity.
+
+The feasibility assessment supports progression to software
+architecture and implementation, subject to the documented
+limitations and scope decisions.
