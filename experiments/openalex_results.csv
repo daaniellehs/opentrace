@@ -1,0 +1,13 @@
+input_doi,success,doi_match,title_available,authors_available,year_available,publication_outlet_available,type_available,abstract_available,publisher,open_access,oa_status,published_pdf_available,preprint_identified,error
+10.1016/j.chbr.2024.100410,True,True,True,True,True,True,True,True,Elsevier BV,True,gold,True,True,
+10.1080/01691864.2026.2761700,True,True,True,True,True,True,True,False,Taylor & Francis,True,bronze,True,False,
+10.1007/s11292-026-09803-y,True,True,True,True,True,True,True,True,Springer Science+Business Media,True,hybrid,True,True,
+10.1177/21582440261519012,True,True,True,True,True,True,True,True,SAGE Publishing,True,gold,False,False,
+10.1111/bjop.12700,True,True,True,True,True,True,True,True,Wiley,True,hybrid,True,True,
+10.1371/journal.pone.0281086,True,True,True,True,True,True,True,True,Public Library of Science,True,gold,True,False,
+10.7554/eLife.73430,True,True,True,True,True,True,True,True,eLife Sciences Publications Ltd,True,gold,True,False,
+10.1177/2515245918810225,True,True,True,True,True,True,True,True,SAGE Publishing,True,bronze,True,True,
+10.1073/pnas.1708274114,True,True,True,True,True,True,True,True,National Academy of Sciences,True,green,True,True,
+10.1146/annurev-psych-122216-011836,True,True,True,True,True,True,True,True,Annual Reviews,False,closed,False,False,
+10.1126/science.aac4716,True,True,True,True,True,True,True,True,American Association for the Advancement of Science,True,green,True,True,
+10.1177/0956797611417632,True,True,True,True,True,True,True,True,SAGE Publishing,False,closed,False,False,

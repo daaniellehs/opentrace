@@ -1,0 +1,13 @@
+requested_doi,retrieval_status,doi_match,publisher,doi_available,title_available,authors_available,year_available,abstract_available,publication_outlet_available,type_available,error
+10.1016/j.chbr.2024.100410,Success,True,Elsevier BV,True,True,True,True,False,True,True,
+10.1080/01691864.2026.2761700,Success,True,Informa UK Limited,True,True,True,True,False,True,True,
+10.1007/s11292-026-09803-y,Success,True,Springer Science and Business Media LLC,True,True,True,True,True,True,True,
+10.1177/21582440261519012,Success,True,SAGE Publications,True,True,True,True,True,True,True,
+10.1111/bjop.12700,Success,True,Wiley,True,True,True,True,True,True,True,
+10.1371/journal.pone.0281086,Success,True,Public Library of Science (PLoS),True,True,True,True,True,True,True,
+10.7554/eLife.73430,Success,True,"eLife Sciences Publications, Ltd",True,True,True,True,True,True,True,
+10.1177/2515245918810225,Success,True,SAGE Publications,True,True,True,True,True,True,True,
+10.1073/pnas.1708274114,Success,True,National Academy of Sciences,True,True,True,True,True,True,True,
+10.1146/annurev-psych-122216-011836,Success,True,Annual Reviews,True,True,True,True,True,True,True,
+10.1126/science.aac4716,Success,True,American Association for the Advancement of Science (AAAS),True,True,True,True,True,True,True,
+10.1177/0956797611417632,Success,True,SAGE Publications,True,True,True,True,True,True,True,
