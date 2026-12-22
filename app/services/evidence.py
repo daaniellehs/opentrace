@@ -1,0 +1,145 @@
+"""Identify open science evidence in publication text."""
+
+import re
+
+from app.schemas.evidence import Evidence, Indicator, IndicatorAssessment
+from app.services.evidence_rules import (
+    NEGATIVE_PATTERNS,
+    OSF_URL_PATTERN,
+    POSITIVE_PATTERNS
+)
+
+
+def split_statements(text: str) -> list[str]:
+    """Separate manuscript text into individual statements."""
+
+    # Handle missing whitespace between extracted sentences.
+    statements = re.split(
+        r"(?<=[.!?])\s+(?=[A-Z])|(?<=[a-z.)][.!?])(?=[A-Z][a-z])|\n+",
+        text
+    )
+
+    return [
+        statement.strip()
+        for statement in statements
+        if statement.strip()
+    ]
+
+def extract_repository_urls(statement: str) -> list[str]:
+    """Extract unique OSF repository URLs."""
+
+    urls = OSF_URL_PATTERN.findall(statement)
+
+    return list(dict.fromkeys(urls))
+
+
+def matches_patterns(
+    statement: str,
+    patterns: list[str]
+) -> bool:
+    """Determine whether a statement matches any supplied pattern."""
+
+    return any(
+        re.search(pattern, statement, re.IGNORECASE)
+        for pattern in patterns
+    )
+
+
+def extract_evidence(
+    text: str,
+    indicator: Indicator,
+    source: str,
+    source_url: str | None = None,
+    manuscript_format: str | None = None,
+    manuscript_version: str | None = None
+) -> list[Evidence]:
+    """Extract reported evidence for an individual indicator."""
+
+    evidence = []
+
+    # Retrieve the relevant identification rules.
+    positive = POSITIVE_PATTERNS.get(indicator, [])
+    negative = NEGATIVE_PATTERNS.get(indicator, [])
+
+    # Inspect individual statements.
+    for statement in split_statements(text):
+
+        if matches_patterns(statement, negative):
+            status = "not_adopted"
+
+        elif matches_patterns(statement, positive):
+            status = "adoption_reported"
+
+        else:
+            continue
+
+        # Preserve the supporting statement and its provenance.
+        evidence.append(
+            Evidence(
+                indicator=indicator,
+                status=status,
+                statement=statement,
+                source=source,
+                source_url=source_url,
+                repository_urls=extract_repository_urls(statement),
+                manuscript_format=manuscript_format,
+                manuscript_version=manuscript_version
+            )
+        )
+
+    return evidence
+
+def classify_evidence(
+    indicator: Indicator,
+    evidence: list[Evidence],
+    retrieval_complete: bool
+) -> IndicatorAssessment:
+    """Determine the overall assessment for an individual indicator."""
+
+    # Retain evidence relevant to the selected indicator.
+    relevant = [
+        item for item in evidence
+        if item.indicator == indicator
+    ]
+
+    # Identify distinct evidence statuses.
+    statuses = {item.status for item in relevant}
+
+    adoption = {
+        "adoption_reported",
+        "adoption_verified"
+    }
+
+    limitations = []
+
+    # Preserve retrieval limitations independently of findings.
+    if not retrieval_complete:
+        limitations.append(
+            "Some information could not be retrieved."
+        )
+
+    # Identify contradictions before assigning an overall status.
+    if "not_adopted" in statuses and statuses.intersection(adoption):
+        status = "conflicting_evidence"
+
+    elif "adoption_verified" in statuses:
+        status = "adoption_verified"
+
+    elif "adoption_reported" in statuses:
+        status = "adoption_reported"
+
+    elif "not_adopted" in statuses:
+        status = "not_adopted"
+
+    elif not retrieval_complete:
+        status = "retrieval_incomplete"
+
+    else:
+        status = "no_evidence_found"
+
+    return IndicatorAssessment(
+        indicator=indicator,
+        status=status,
+        evidence=relevant,
+        limitations=limitations
+    )

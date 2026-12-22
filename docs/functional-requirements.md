@@ -287,7 +287,7 @@ associated resources.
 | FR-027 | Classify indicators using the available evidence and distinguish absent evidence from unsuccessful retrieval. | UC-001-AF-02 | Must |
 | FR-028 | Flag contradictory evidence without automatically resolving it or assigning numerical weights. | UC-001-AF-03, UC-002-AF-02 | Must |
 
-Use the following classification statuses.
+#### Classification statuses
 
 | Status | Meaning |
 |---|---|
@@ -303,10 +303,10 @@ Use the following classification statuses.
 Verified adoption takes precedence over reported adoption when
 evidence agrees.
 
-Flag contradictions without automatically resolving them.
+Contradictory evidence shall be retained and explicitly reported.
 
-Preserve identified evidence when supplementary retrieval
-fails and communicate the remaining limitations.
+Identified evidence shall be preserved when supplementary
+retrieval fails.
 
 Missing evidence never establishes non-adoption.
 
@@ -335,11 +335,21 @@ accessibility is a separate operation.
 Explicit manuscript statements may establish reported
 preregistration.
 
+Recognize common spelling and grammatical variations, including
+preregistration, pre-registration, pre registration and their
+corresponding verbal and adjectival forms.
+
 An associated public registration may establish the existence
 of a registration record.
 
 The existence of a registration record alone does not establish
 prospective registration timing.
+
+Explicit statements indicating that the study was not
+preregistered may establish non-adoption.
+
+Statements concerning individual exploratory analyses shall
+not automatically establish non-adoption for the entire study.
 
 #### Registered Report classification
 
@@ -371,20 +381,99 @@ the same manuscript location.
 
 Assess open materials, analysis code and data independently.
 
-Explicit availability statements may establish reported
-adoption for the corresponding indicator.
+The system shall recognize common terminology associated
+with each research output.
+
+| Indicator | Example terminology |
+|---|---|
+| Open data | Data, datasets, raw data, underlying data, anonymized data, deidentified data, replication data, processed data and data files. |
+| Open analysis code | Analysis code, statistical code, source code, analysis scripts, programming scripts, statistical syntax, computational notebooks and relevant custom software. |
+| Open materials | Research materials, experimental materials, stimuli, questionnaires, survey instruments, experimental protocols, interview guides and vignettes. |
+
+Terminology is indicative and non-exhaustive.
+
+A single statement may support multiple indicators where
+the stated availability applies to multiple research outputs.
+
+Software references shall only contribute to open analysis
+code classification when relevant to the research analysis.
+
+#### Public availability
+
+Explicit statements indicating public availability may
+establish reported adoption.
+
+Recognized formulations include:
+
+- Publicly, openly or freely available.
+- Publicly accessible.
+- Freely downloadable.
+- Deposited in a publicly accessible repository.
+- Released through a public repository.
+- Publicly available through supplementary files.
+- Released under an open-source license with accessible
+  source code.
 
 Verification requires sufficient evidence that the identified
 resource is publicly accessible, associated with the publication
 and relevant to the specific indicator.
 
-The existence of a public repository does not establish
-that relevant research outputs are publicly available.
+#### Restricted availability
+
+Research outputs requiring individual authorization or
+permission to obtain shall not be classified as openly available.
+
+Explicit statements indicating restricted availability may
+establish non-adoption of the corresponding open practice.
+
+Recognized restrictions include:
+
+- Availability upon request.
+- Availability upon reasonable or written request.
+- Availability by contacting the authors.
+- Access requiring individual approval.
+- Controlled access arrangements.
+- Access requiring a restrictive data use agreement.
+- Explicit restrictions on public distribution.
+- Explicit confidentiality, privacy or ethical restrictions
+  preventing public access.
+- Proprietary software with unavailable source code.
+- Explicit statements of public unavailability.
+
+Restrictions shall be assessed independently for each research
+output.
+
+Where public and restricted versions coexist, retain the
+available evidence and communicate the distinction.
+
+Restricted availability does not imply inappropriate research
+conduct or inadequate research quality.
+
+#### Conditional and ambiguous availability
+
+The following situations require conservative interpretation:
+
+| Situation | Classification guidance |
+|---|---|
+| Future release commitment | Do not assume current availability. |
+| Active embargo | Record the current restriction and available release information. |
+| Third-party ownership | Determine accessibility independently of ownership. |
+| Repository storage without confirmed accessibility | Do not assume public availability. |
+| Additional resources available upon request | Do not infer restrictions on all associated resources. |
+| No new data generated | Investigate applicability without assuming non-adoption. |
+| Partial public availability | Retain available evidence and communicate limitations. |
+| Unclear or ambiguous statement | Avoid definitive classification without sufficient evidence. |
 
 #### Additional classification rules
 
 - Resource classifications, file names and isolated keyword
   occurrences alone do not establish adoption.
+- The existence of a public repository does not establish
+  that relevant research outputs are publicly available.
+- References to software used during analysis do not establish
+  that analysis code has been shared.
+- References to previous research do not establish adoption
+  by the current publication.
 - Supplementary relationships identify candidate research
   outputs whose relevance and accessibility require assessment.
 - Evidence obtained from earlier manuscript versions must be
@@ -393,8 +482,10 @@ that relevant research outputs are publicly available.
 - Evidence obtained from an unidentified manuscript version
   must not be attributed to the final publication without
   supporting information.
-
-### 4.6 Results presentation
+- Availability does not establish quality, completeness,
+  validity or reproducibility.
+  
+  ### 4.6 Results presentation
 
 | ID | Requirement: The system shall… | Traceability | Priority |
 |---|---|---|---|

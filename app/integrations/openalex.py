@@ -147,17 +147,22 @@ async def request_with_retries(
     raise ProviderError("Maximum retrieval attempts exceeded.")
 
 
-async def fetch_publication(doi: str) -> schemas.PublicationResponse:
-    """Retrieve publication metadata asynchronously from OpenAlex."""
+async def fetch_metadata(doi: str) -> dict:
+    """Retrieve original publication metadata from OpenAlex."""
 
+    # Construct the API endpoint.
     encoded_doi = quote(doi, safe="/")
     url = f"{BASE_URL}https://doi.org/{encoded_doi}"
+
+    # Configure authentication.
     headers = {}
     api_key = os.getenv("OPENALEX_API_KEY")
+
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
 
     try:
+        # Retrieve metadata using the configured retry policy.
         async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
             response = await request_with_retries(client, url, headers)
 
@@ -165,11 +170,43 @@ async def fetch_publication(doi: str) -> schemas.PublicationResponse:
             raise PublicationNotFoundError("Publication not found.")
 
         response.raise_for_status()
-        return parse_publication(response.json(), doi)
+
+        # Preserve the original OpenAlex dictionary.
+        metadata = response.json()
+
+        if not isinstance(metadata, dict):
+            raise ProviderError("Invalid OpenAlex response structure.")
+
+        return metadata
 
     except httpx.HTTPError as error:
-        raise ProviderError("Unable to retrieve information from OpenAlex.") from error
+        raise ProviderError(
+            "Unable to retrieve information from OpenAlex."
+        ) from error
+
+    except ValueError as error:
+        raise ProviderError(
+            "OpenAlex returned invalid JSON."
+        ) from error
+
+
+def standardize_publication(
+    metadata: dict, doi: str
+) -> schemas.PublicationResponse:
+    """Standardize metadata and handle invalid provider data."""
+
+    try:
+        return parse_publication(metadata, doi)
+
     except (ValidationError, ValueError, TypeError, AttributeError) as error:
         raise ProviderError(
             "OpenAlex returned invalid publication metadata."
         ) from error
+
+
+async def fetch_publication(doi: str) -> schemas.PublicationResponse:
+    """Retrieve and standardize publication metadata."""
+
+    metadata = await fetch_metadata(doi)
+
+    return standardize_publication(metadata, doi)

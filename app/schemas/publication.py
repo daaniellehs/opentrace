@@ -1,6 +1,8 @@
-"""Define publication requests, bibliographic metadata, and open science evidence."""
+"""Define publication metadata and open science evidence schemas."""
 
 from pydantic import BaseModel
+
+from app.schemas.evidence import IndicatorAssessment
 
 
 class PublicationRequest(BaseModel):
@@ -36,7 +38,7 @@ class PublicationMetadata(BaseModel):
 
 
 class OpenAccessEvidence(BaseModel):
-    """Report access to accepted or published versions under OpenTrace rules."""
+    """Represent the open access classification reported by OpenAlex."""
 
     is_open: bool | None = None
     category: str | None = None
@@ -60,10 +62,16 @@ class PreprintEvidence(BaseModel):
 
 
 class OpenScienceEvidence(BaseModel):
-    """Group open science indicators."""
+    """Group open science indicators and retrieval information."""
 
     open_access: OpenAccessEvidence | None = None
+    preregistration: IndicatorAssessment | None = None
+    registered_report: IndicatorAssessment | None = None
     preprint: PreprintEvidence | None = None
+    open_materials: IndicatorAssessment | None = None
+    open_code: IndicatorAssessment | None = None
+    open_data: IndicatorAssessment | None = None
+    manuscript_status: str | None = None
 
 
 class PublicationResponse(BaseModel):
