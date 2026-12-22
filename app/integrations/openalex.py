@@ -1,4 +1,4 @@
-"""Retrieve and standardize publication metadata from OpenAlex."""
+"""Retrieve and standardize publication metadata and evidence from OpenAlex."""
 
 import asyncio
 import os
@@ -7,7 +7,7 @@ from urllib.parse import quote
 import httpx
 from pydantic import ValidationError
 
-from app.schemas.publication import Author, PublicationResponse
+from app.schemas import publication as schemas
 from app.services.doi import normalize_doi
 
 
@@ -51,10 +51,25 @@ def reconstruct_abstract(
     return " ".join(word for position, word in words) or None
 
 
+def parse_open_access(metadata: dict) -> schemas.OpenAccessEvidence:
+    """Extract reported open access evidence from OpenAlex metadata."""
+
+    # Retrieve the available open access information.
+    open_access = metadata.get("open_access") or {}
+
+    # Preserve missing information as unknown.
+    return schemas.OpenAccessEvidence(
+        is_open=open_access.get("is_oa"),
+        category=open_access.get("oa_status"),
+        url=open_access.get("oa_url"),
+        source="OpenAlex"
+    )
+
+
 def parse_publication(
     metadata: dict,
     requested_doi: str
-) -> PublicationResponse:
+) -> schemas.PublicationResponse:
     """Convert OpenAlex metadata into an OpenTrace publication."""
 
     # Verify the identity of the retrieved publication.
@@ -78,14 +93,14 @@ def parse_publication(
 
         if author.get("display_name"):
             authors.append(
-                Author(
+                schemas.Author(
                     name=author["display_name"],
                     orcid=author.get("orcid")
                 )
             )
 
-    # Standardize the publication metadata.
-    return PublicationResponse(
+    # Standardize bibliographic metadata.
+    publication_metadata = schemas.PublicationMetadata(
         doi=requested_doi,
         title=metadata.get("title"),
         authors=authors,
@@ -96,6 +111,17 @@ def parse_publication(
         publication_outlet=source.get("display_name"),
         publication_type=metadata.get("type"),
         source="OpenAlex"
+    )
+
+    # Collect open science evidence.
+    evidence = schemas.OpenScienceEvidence(
+        open_access=parse_open_access(metadata)
+    )
+
+    # Combine metadata and evidence into the publication response.
+    return schemas.PublicationResponse(
+        metadata=publication_metadata,
+        evidence=evidence
     )
 
 
@@ -133,7 +159,7 @@ async def request_with_retries(
     raise ProviderError("Maximum retrieval attempts exceeded.")
 
 
-async def fetch_publication(doi: str) -> PublicationResponse:
+async def fetch_publication(doi: str) -> schemas.PublicationResponse:
     """Retrieve publication metadata asynchronously from OpenAlex."""
 
     # Construct the API endpoint using a URL-encoded DOI.
