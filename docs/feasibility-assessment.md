@@ -112,6 +112,20 @@ Successful XML retrieval does not independently establish
 manuscript completeness, extraction accuracy, or publication
 version.
 
+Subsequent availability testing across 14 publications
+identified XML and PDF representations for the same nine
+publications (64.3%). No publication offered exclusively
+PDF content.
+
+Among the 11 publications classified as open access,
+nine had available XML representations (81.8%).
+
+These results concern reported availability and do not
+establish successful retrieval or extraction.
+
+Independent retrieval of publicly accessible preprint
+manuscripts is deferred to future development.
+
 ### 3.4 Direct PDF Retrieval
 
 The first available published-version PDF link was tested
