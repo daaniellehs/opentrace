@@ -41,21 +41,29 @@ evidence for a publication.
 
 **Main flow:** The user opens OpenTrace, enters a DOI and submits
 it. The system normalizes and validates the input, indicates
-retrieval progress, identifies the publication, retrieves
-bibliographic metadata and open science evidence, and displays
-a classified publication profile.
+retrieval progress, checks for eligible cached information,
+identifies the publication, retrieves required bibliographic
+metadata and open science evidence, stores eligible information
+and displays a classified publication profile.
 
 | ID | Alternative or exception | Expected outcome |
 |---|---|---|
 | UC-001-AF-01 | Incomplete metadata | Display available fields and placeholders. |
 | UC-001-AF-02 | Missing or incomplete evidence | Display all supported indicators with appropriate statuses and limitations. |
 | UC-001-AF-03 | Contradictory evidence | Retain and flag competing evidence. |
+| UC-001-AF-04 | Eligible cached profile | Display the cached profile without unnecessary external retrieval. |
+| UC-001-AF-05 | Partially eligible or expired cache | Reuse eligible information and retrieve missing or expired information. |
+| UC-001-AF-06 | Structured manuscript content unavailable | Attempt eligible PDF retrieval and text extraction. |
 | UC-001-EF-01 | Empty, invalid or multiple DOI input | Explain the error, retain editable input and prevent retrieval. |
 | UC-001-EF-02 | Publication not found | Explain the unsuccessful search and provide a DOI resolver link. |
 | UC-001-EF-03 | Temporary provider failure | Apply the retry policy where applicable, retain partial results and report limitations. |
 | UC-001-EF-04 | Publication cannot be identified | Explain the failure and allow another search. |
 | UC-001-EF-05 | Automated access restricted | Stop requests to that source and continue with eligible alternatives. |
 | UC-001-EF-06 | Invalid or mismatched information | Exclude the information, identify its source and explain the exclusion. |
+| UC-001-EF-07 | Manuscript retrieval or processing failure | Preserve available metadata and evidence and communicate limitations. |
+| UC-001-EF-08 | Cached information cannot be refreshed | Preserve previously successful information and indicate that it may be outdated. |
+| UC-001-EF-09 | Database operation failure | Preserve available results where possible and communicate relevant limitations. |
+| UC-001-EF-10 | Provider usage allowance exhausted | Stop affected retrieval operations and preserve available information. |
 
 ### UC-002: Inspect Supporting Evidence
 
@@ -63,8 +71,10 @@ a classified publication profile.
 publication profile.
 
 **Main flow:** With a profile displayed, the user expands an
-indicator, inspects evidence, source links, verification status
-and limitations, and optionally visits an external source.
+indicator, inspects evidence, source links, verification status,
+retrieval timestamps and limitations, and optionally visits
+an external source.
+
 Indicators expand and collapse independently without further
 retrieval.
 
@@ -73,6 +83,7 @@ retrieval.
 | UC-002-AF-01 | No supporting evidence | Show consulted sources and limitations. |
 | UC-002-AF-02 | Multiple or contradictory sources | Show distinct evidence, agreement or conflicts, and source links. |
 | UC-002-AF-03 | Direct research output link unavailable | Retain reported evidence without implying verification. |
+| UC-002-AF-04 | Previously cached evidence | Display the original retrieval timestamp and relevant freshness limitations. |
 | UC-002-EF-01 | Evidence display failure | Preserve the profile and allow another attempt. |
 | UC-002-EF-02 | External link inaccessible | Original profile remains available and classification is unchanged. |
 
@@ -109,8 +120,7 @@ are not release blockers:
 
 - Legacy DOI representations and leading punctuation handling
   (FR-002/004, Should).
-- Expandable identification diagnostics and supplementary
-  metadata fallback (FR-011/014, Should).
+- Expandable identification diagnostics (FR-011, Should).
 - Abstract retrieval (FR-012, Should).
 - Trailing punctuation suggestions (FR-011, Could).
 - Detailed repository file inspection (FR-021, Could).
@@ -147,15 +157,18 @@ potentially invalid identifiers.
 
 | ID | Requirement: The system shall… | Traceability | Priority |
 |---|---|---|---|
-| FR-008 | Consult eligible identification providers in priority order, stopping once identity is established. | UC-001, UC-003 | Must |
-| FR-009 | Accept records only when the normalized DOI matches or a reliable provider-specific mechanism establishes identity. | UC-001, UC-001-EF-06 | Must |
-| FR-010 | Distinguish identified, not found, unverified, technical failure, access restricted and mixed inconclusive outcomes. Retain consulted provider outcomes. | UC-001-EF-02–06 | Must |
+| FR-008 | Identify the publication using eligible cached information or the configured publication metadata provider. | UC-001, UC-003 | Must |
+| FR-009 | Accept publication records only when the normalized returned DOI matches the normalized submitted DOI. | UC-001, UC-001-EF-06 | Must |
+| FR-010 | Distinguish identified, not found, unverified, technical failure, access restricted and inconclusive outcomes. Retain consulted provider outcomes. | UC-001-EF-02–06 | Must |
 | FR-011 | Explain unsuccessful identification, retain editable input, provide a normalized DOI resolver link and collapsed retrieval details. | UC-001-EF-02–06, UC-003-EF-02 | Must |
 
-Report "not found" only when all eligible identification
-providers successfully report no match.
+Report "not found" only when the configured identification
+provider successfully reports no match and no previously
+verified publication record is available.
 
-If no provider verifies identity, do not generate a profile.
+If publication identity cannot be established, do not
+generate a profile.
+
 Failed verification does not establish nonexistence.
 
 If unsuccessful input ends in potentially accidental punctuation,
@@ -167,15 +180,16 @@ suggest checking it without automatically altering it.
 |---|---|---|---|
 | FR-012 | Retrieve DOI, title, ordered authors, publication year, journal or venue, and publication type. Retrieve the abstract where available (Should). | UC-001, UC-001-AF-01 | Must |
 | FR-013 | Standardize compatible metadata without changing meaning, retaining original values during the current search. | UC-001 | Must |
-| FR-014 | Prefer authoritative publication metadata, reuse existing information and consult fallback providers only for missing or inaccessible fields. Retain field sources. | UC-001, UC-001-AF-01 | Must |
+| FR-014 | Retrieve bibliographic metadata from the configured primary provider, reuse eligible cached information and retain field sources. | UC-001, UC-001-AF-01, UC-001-AF-04 | Must |
 | FR-015 | Display every supported field, using field-specific placeholders and explaining unavailable or unsuccessfully retrieved information in collapsed source details. | UC-001-AF-01 | Must |
-| FR-016 | If contradictory metadata is encountered, display the authoritative or preferred fallback value with a warning and retain competing values and sources in the collapsed details. | UC-001 | Should |
+| FR-016 | If contradictory metadata is encountered, display the preferred value with a warning and retain competing values and sources in the collapsed details. | UC-001-AF-03 | Should |
 
 Do not merge individual authors across lists, overwrite valid
 values with missing ones, invent metadata, or actively seek
 redundant bibliographic records solely to discover conflicts.
 
 Do not equate source priority with independent verification.
+
 Missing metadata does not prevent a profile once identity is
 established.
 
@@ -185,14 +199,17 @@ established.
 |---|---|---|---|
 | FR-017 | Investigate the supported indicators listed below. | UC-001 | Must |
 | FR-018 | Reuse retrieved resources across relevant indicators and investigate available evidence independently of the reported open access status. | UC-001, UC-001-AF-02 | Must |
-| FR-019 | Extract relevant statements, context and repository links from available abstracts and accessible manuscripts using deterministic, rule-based processing. | UC-001 | Should |
+| FR-019 | Extract relevant statements, context and repository links from available abstracts and accessible manuscripts using deterministic, rule-based processing. | UC-001 | Must |
 | FR-020 | Collect publication-specific evidence from eligible external metadata sources, excluding general journal policies as evidence of adoption. | UC-001 | Must |
-| FR-021 | Inspect associated research outputs using available repository metadata and file listings to establish association, existence and public accessibility where applicable. | UC-001, UC-002 | Must |
+| FR-021 | Inspect associated research outputs using available repository metadata to establish association, existence and public accessibility where applicable. | UC-001, UC-002 | Must |
 | FR-022 | Consult configured relevant evidence sources without stopping solely because evidence of adoption was found. Retain distinct evidence. | UC-001-AF-02, UC-001-AF-03 | Must |
-| FR-023 | Retain evidence, its indicator, source name, type, link, retrieval date, verification status, relevant limitations, manuscript version and output link where applicable. | UC-002 | Must |
+| FR-023 | Retain evidence, its indicator, source name, type, link, retrieval timestamp, verification status, relevant limitations, manuscript format, manuscript version and output link where applicable. | UC-002 | Must |
 | FR-024 | Record whether evidence was found, no evidence was found, or retrieval was unsuccessful, with a brief explanation of relevant limitations. | UC-001-AF-02, UC-002-AF-01 | Must |
 
-| Indicator (display order) | Evidence sought |
+The supported indicators shall be presented in the following
+order.
+
+| Indicator | Evidence sought |
 |---|---|
 | Open access | Reported open access status, classification and available access URL. |
 | Preregistration | A reported or located registration associated with the publication. Prospective timing is not assumed. |
@@ -204,36 +221,56 @@ established.
 
 #### Manuscript retrieval
 
-Examine available abstracts independently of manuscript
-accessibility.
+| ID | Requirement: The system shall… | Traceability | Priority |
+|---|---|---|---|
+| FR-053 | Determine manuscript availability using retrieved publication metadata. | UC-001 | Must |
+| FR-054 | Retrieve and process available structured manuscript content in GROBID XML format through the OpenAlex Content API. | UC-001 | Must |
+| FR-055 | Attempt eligible PDF retrieval and text extraction through the OpenAlex Content API when usable XML is unavailable. | UC-001-AF-06 | Should |
+| FR-056 | Distinguish successful, partial, unavailable and unsuccessful manuscript retrieval and processing outcomes. | UC-001-AF-02, UC-001-EF-07 | Must |
+| FR-057 | Preserve available publication information and evidence when manuscript retrieval or processing is unsuccessful. | UC-001-EF-07 | Must |
 
-Prioritize publicly accessible manuscript versions in the
-following order:
+Examine available abstracts independently of manuscript
+accessibility and open access classification.
+
+Prioritize manuscript formats in the following order:
+
+1. Structured manuscript content in GROBID XML format.
+2. Manuscript content in PDF format.
+
+Use the first successfully retrieved manuscript containing
+usable text.
+
+Where multiple manuscript versions are available within
+the same format, prioritize:
 
 1. Published version.
 2. Accepted manuscript.
 3. Submitted manuscript or preprint.
 
-Use the first successfully retrieved manuscript containing
-usable text. Retain its version and source for evidence
-traceability.
+Treat manuscript format and publication version as separate
+characteristics.
 
-Record full, partial or unavailable manuscript access and
-communicate its effects on evidence retrieval.
+Retain the manuscript source, format and version where
+available. An unidentified manuscript version shall remain
+unknown.
 
-Manuscript retrieval failures must not prevent the presentation
-of other available evidence.
+Successful retrieval does not independently establish
+manuscript completeness or extraction accuracy.
 
 #### Repository and research output discovery
 
 Identify associated research outputs through available
-metadata, abstracts, manuscripts, repository links and
-configured scholarly information services.
+metadata, abstracts, manuscripts and repository links.
+
+Consult the OSF API when relevant OSF identifiers or links
+are identified.
 
 Distinguish supplementary research output relationships from
 citations, similarity relationships and unrelated resources.
 
 Retain multiple qualifying research outputs where applicable.
+
+Detailed inspection of repository file listings is optional.
 
 Do not bypass access restrictions, execute retrieved scripts,
 download complete research datasets or assess research quality.
@@ -250,7 +287,7 @@ associated resources.
 | FR-027 | Classify indicators using the available evidence and distinguish absent evidence from unsuccessful retrieval. | UC-001-AF-02 | Must |
 | FR-028 | Flag contradictory evidence without automatically resolving it or assigning numerical weights. | UC-001-AF-03, UC-002-AF-02 | Must |
 
-Use the following classification statuses:
+Use the following classification statuses.
 
 | Status | Meaning |
 |---|---|
@@ -264,8 +301,12 @@ Use the following classification statuses:
 | Not assessed | The indicator has not been investigated. |
 
 Verified adoption takes precedence over reported adoption when
-evidence agrees. Flag contradictions without automatically
-resolving them.
+evidence agrees.
+
+Flag contradictions without automatically resolving them.
+
+Preserve identified evidence when supplementary retrieval
+fails and communicate the remaining limitations.
 
 Missing evidence never establishes non-adoption.
 
@@ -289,6 +330,25 @@ Open access classification represents the information reported
 by the provider. Independent verification of manuscript
 accessibility is a separate operation.
 
+#### Preregistration classification
+
+Explicit manuscript statements may establish reported
+preregistration.
+
+An associated public registration may establish the existence
+of a registration record.
+
+The existence of a registration record alone does not establish
+prospective registration timing.
+
+#### Registered Report classification
+
+Require explicit publication-specific evidence of the
+Registered Report format.
+
+The existence of a preregistration alone does not establish
+Registered Report status.
+
 #### Preprint classification
 
 Identify potential preprint evidence when a manuscript
@@ -298,7 +358,8 @@ location meets all of the following conditions:
 - Reported as publicly accessible.
 - Associated with an available landing page or PDF URL.
 
-Display the first qualifying preprint location.
+Retain qualifying locations during processing and display
+the first qualifying preprint location.
 
 The absence of a qualifying location does not establish
 the absence of a preprint.
@@ -306,19 +367,32 @@ the absence of a preprint.
 Open access and preprint indicators may be supported by
 the same manuscript location.
 
+#### Open materials, analysis code and data
+
+Assess open materials, analysis code and data independently.
+
+Explicit availability statements may establish reported
+adoption for the corresponding indicator.
+
+Verification requires sufficient evidence that the identified
+resource is publicly accessible, associated with the publication
+and relevant to the specific indicator.
+
+The existence of a public repository does not establish
+that relevant research outputs are publicly available.
+
 #### Additional classification rules
 
-- A registration record alone does not establish prospective
-  registration timing.
-- The existence of a public repository does not establish
-  that relevant research outputs are publicly available.
 - Resource classifications, file names and isolated keyword
   occurrences alone do not establish adoption.
 - Supplementary relationships identify candidate research
   outputs whose relevance and accessibility require assessment.
 - Evidence obtained from earlier manuscript versions must be
   distinguishable from evidence obtained from the final
-  publication.
+  publication where version information is available.
+- Evidence obtained from an unidentified manuscript version
+  must not be attributed to the final publication without
+  supporting information.
 
 ### 4.6 Results presentation
 
@@ -335,15 +409,18 @@ the same manuscript location.
 | FR-032 | Display distinct evidence, manuscript statements first, followed by other sources, with provenance, verification status, agreement or contradictions, and relevant source retrieval outcomes. | UC-002-AF-01–03 | Must |
 | FR-033 | Provide source and research output links where available, opening external links in a new tab. Explain missing output links without implying verification. | UC-002-AF-03, UC-002-EF-02 | Must |
 | FR-034 | Provide initially collapsed bibliographic metadata source details containing field provenance, missing information and competing values. | UC-001-AF-01, UC-002 | Should |
+| FR-058 | Display original retrieval timestamps and relevant freshness limitations for previously retrieved evidence. | UC-002-AF-04 | Must |
 
 ### 4.8 Error handling and recovery
 
 | ID | Requirement: The system shall… | Traceability | Priority |
 |---|---|---|---|
-| FR-035 | Retry eligible temporary provider failures twice after the initial attempt, then stop retrying the unsuccessful request. | UC-001-EF-03 | Should |
+| FR-035 | Retry eligible temporary provider failures up to twice after the initial attempt, subject to provider instructions and the overall retrieval deadline. | UC-001-EF-03 | Must |
 | FR-036 | Stop retrieval from restricted sources without retrying or bypassing restrictions. Continue with other eligible sources. | UC-001-EF-05 | Must |
-| FR-037 | Preserve valid partial results and communicate affected sources or indicators. Exclude invalid or unrelated information and identify its source and the reason for exclusion. | UC-001-EF-03, UC-001-EF-05–06 | Must |
+| FR-037 | Preserve valid partial results and communicate affected sources or indicators. Exclude invalid or unrelated information and identify its source and the reason for exclusion. | UC-001-EF-03, UC-001-EF-05–07 | Must |
 | FR-038 | Handle localized display failures without losing the publication profile and allow the user to retry. | UC-002-EF-01 | Could |
+| FR-059 | Stop affected external requests when provider usage allowances are exhausted and continue with other eligible information. | UC-001-EF-10 | Must |
+| FR-060 | Preserve available retrieval results when database operations fail and communicate relevant storage limitations. | UC-001-EF-09 | Must |
 
 Do not retry definitive not-found responses or invalid input.
 Respect provider rate limits and explicit retry instructions.
@@ -351,7 +428,7 @@ Respect provider rate limits and explicit retry instructions.
 Display human-readable explanations without exposing raw API
 responses, credentials or stack traces.
 
-Use the following messages as the agreed baseline:
+Use the following messages as the agreed baseline.
 
 | Situation | Message |
 |---|---|
@@ -365,32 +442,64 @@ Use the following messages as the agreed baseline:
 | Access restriction | Automated access to this information source is restricted. You may attempt to access the source directly. |
 | Invalid response | Some retrieved information could not be validated and was excluded. Please consult the original source. |
 | Evidence display failure | The supporting information could not be displayed. Please try again. |
+| Manuscript unavailable | OpenTrace could not retrieve usable manuscript content. Available evidence from other sources is displayed. |
+| Provider usage limit | An information provider's usage limit has been reached. Some information may be temporarily unavailable. |
+| Cache refresh failure | Some information could not be refreshed and may be outdated. |
+| Database failure | OpenTrace could not complete a storage operation. Available results are displayed where possible. |
 
 ### 4.9 Application state management
 
 | ID | Requirement: The system shall… | Traceability | Priority |
 |---|---|---|---|
-| FR-039 | Permit one active publication search at a time, disabling search controls during retrieval and restoring them on completion or failure. | UC-001, UC-003 | Must |
+| FR-039 | Permit one active publication search at a time per user interface, disabling search controls during retrieval and restoring them on completion or failure. | UC-001, UC-003 | Must |
 | FR-040 | Keep the search field visible above results and preserve the current profile and expansion state during input editing or invalid submissions. | UC-003-AF-01, UC-003-EF-01 | Must |
 | FR-041 | Clear the previous profile on valid submission, prevent mixing results from different publications, and initialize new indicators as collapsed. | UC-003, UC-003-EF-02 | Must |
+
+### 4.10 Data storage and caching
+
+| ID | Requirement: The system shall… | Traceability | Priority |
+|---|---|---|---|
+| FR-061 | Check for existing publication records using the normalized DOI before initiating external retrieval. | UC-001, UC-001-AF-04 | Must |
+| FR-062 | Store successfully retrieved publication metadata, author relationships, indicator classifications and associated evidence in a relational database. | UC-001 | Must |
+| FR-063 | Determine cache eligibility using original retrieval timestamps and a configurable expiration period. | UC-001-AF-04, UC-001-AF-05 | Must |
+| FR-064 | Return complete and eligible cached publication profiles without unnecessary external requests. | UC-001-AF-04 | Must |
+| FR-065 | Retrieve missing or expired information while reusing eligible cached information. | UC-001-AF-05 | Must |
+| FR-066 | Update existing publication records without creating duplicate records for the same normalized DOI. | UC-001-AF-05 | Must |
+| FR-067 | Preserve previously successful information when refresh attempts fail and communicate potential staleness. | UC-001-EF-08 | Must |
+| FR-068 | Distinguish incomplete retrieval outcomes from successfully completed assessments when determining cache eligibility. | UC-001-AF-05, UC-001-EF-08 | Must |
+
+Cached information shall retain its original source references
+and retrieval timestamps.
+
+A cache lookup shall not modify the original retrieval
+timestamp or extend cache eligibility.
+
+Unsuccessful retrieval attempts shall not replace previously
+successful evidence with empty results.
+
+Stored publication records shall remain independent of
+individual users and their search histories.
 
 ## 5. Constraints and exclusions
 
 ### 5.1 Constraints
 
 - DOI-based, single-publication searches only.
-- Seven intended open science indicators subject to evidence
-  availability and technical feasibility.
-- No permanent storage of retrieved publication records is required.
-- Retrieved manuscript content must not be stored permanently.
-- Respect provider access restrictions, licensing requirements
-  and rate limits.
+- Seven supported open science indicators subject to
+  evidence availability.
+- Persistent storage of eligible publication metadata
+  and evidence using a relational database.
+- No persistent storage of complete manuscripts, raw XML
+  documents or PDF files.
+- No persistent storage of individual user search histories.
+- Respect provider access restrictions, licensing requirements,
+  usage allowances and rate limits.
 - Never bypass access restrictions.
 - Retrieval coverage varies with source accessibility.
 - Comparisons across publications must not assume equivalent
   evidence coverage.
-- The availability of research outputs does not establish their
-  quality, completeness or reproducibility.
+- The availability of research outputs does not establish
+  their quality, completeness or reproducibility.
 
 ### 5.2 Deferred functionality
 
@@ -404,7 +513,7 @@ These features have no current use case traceability.
 | FR-042 | Publication search by title, authors or year | Won't |
 | FR-043 | Batch publication retrieval | Won't |
 | FR-044 | Cancellation of active searches | Won't |
-| FR-045 | Permanent search history | Won't |
+| FR-045 | Permanent user search history | Won't |
 | FR-046 | Report generation and export | Won't |
 | FR-047 | Open peer review indicator | Won't |
 | FR-048 | Numerical open science scoring | Won't |
@@ -412,6 +521,12 @@ These features have no current use case traceability.
 | FR-050 | AI-based manuscript interpretation | Won't |
 | FR-051 | Journal-level open science policy assessment | Won't |
 | FR-052 | Research quality and reproducibility assessment | Won't |
+| FR-069 | Supplementary bibliographic metadata retrieval through Crossref | Won't |
+| FR-070 | Supplementary research output discovery through OpenAIRE and DataCite | Won't |
+| FR-071 | Direct manuscript retrieval from additional external locations | Won't |
+| FR-072 | Independent verification of preregistration timing | Won't |
+| FR-073 | Advanced automated classification of repository contents | Won't |
+| FR-074 | Optical character recognition for scanned manuscripts | Won't |
 
 ## 6. Outstanding feasibility questions
 
@@ -424,15 +539,17 @@ The following questions remain subject to investigation.
 
 | Area | Outstanding questions |
 |---|---|
-| Manuscript retrieval | Additional coverage achievable through alternative manuscript versions and locations. |
+| Manuscript availability | Coverage of XML and PDF representations through the OpenAlex Content API. |
+| Manuscript processing | Consistency of usable text extraction across publications and manuscript formats. |
 | Evidence extraction | Reliable identification of relevant statements and repository links through rule-based processing. |
 | Repository discovery | Reliable association of repository resources with individual publications. |
 | Output classification | Differentiation between research data, materials, analysis code and unrelated resources. |
-| Supplementary information sources | Additional coverage relative to implementation complexity and operational constraints. |
+| Caching | Reduction in external requests, processing time and provider usage through caching. |
 | Reliability | Overall retrieval performance when consulting multiple information providers. |
 
 Implementation decisions will prioritize transparent evidence
-presentation, conservative classification and maintainability.
+presentation, conservative classification, maintainability
+and efficient resource utilization.
 
 Detailed experimental findings and source selection decisions
 are documented in the Technical Feasibility Assessment.
