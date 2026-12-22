@@ -1,0 +1,2488 @@
+{
+    "sourcePid": {
+        "currentPage": 0,
+        "totalLinks": 30,
+        "totalPages": 3,
+        "result": [
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-3385-0883",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wim Bernasco"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Richard Block"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::b3faed39c678370f82a1745b0b984e5b",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::b3faed39c678370f82a1745b0b984e5b"
+                        },
+                        {
+                            "ID": "10.1093/jeg/lbs005",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1093/jeg/lbs005"
+                        },
+                        {
+                            "ID": "1871.1/7e709471-d901-4650-8d46-18b1a21e0a5d",
+                            "IDScheme": "handle",
+                            "IDURL": "https://hdl.handle.net/1871.1/7e709471-d901-4650-8d46-18b1a21e0a5d"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::b3faed39c678370f82a1745b0b984e5b",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::b3faed39c678370f82a1745b0b984e5b"
+                        }
+                    ],
+                    "PublicationDate": "2012-03-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::0d7dd9cfa89dc0f942b1faee95b3fc91",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::0d7dd9cfa89dc0f942b1faee95b3fc91"
+                                }
+                            ],
+                            "name": "Journal of Economic Geography"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|opendoar____::5e9f92a01c986bafcabbafd145520b13",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=opendoar____::5e9f92a01c986bafcabbafd145520b13"
+                                }
+                            ],
+                            "name": "Research Papers in Economics"
+                        }
+                    ],
+                    "Title": "Go where the money is: modeling street robbers' location choices",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    },
+                    {
+                        "identifier": [],
+                        "name": "OpenCitations"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-1492-2762",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "DAVID MAIMON"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "MARIEL ALPER"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "BERTRAND SOBESTO"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "MICHEL CUKIER"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::9ee9633d4c9057f33d77970b3d643dd9",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::9ee9633d4c9057f33d77970b3d643dd9"
+                        },
+                        {
+                            "ID": "10.1111/1745-9125.12028",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1111/1745-9125.12028"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::9ee9633d4c9057f33d77970b3d643dd9",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::9ee9633d4c9057f33d77970b3d643dd9"
+                        }
+                    ],
+                    "PublicationDate": "2013-11-20",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::24d6c4cc60c9446680a4bf6464f232cc",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::24d6c4cc60c9446680a4bf6464f232cc"
+                                }
+                            ],
+                            "name": "Criminology"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|opendoar____::bb1662b7c5f22a0f905fd59e718ca05e",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=opendoar____::bb1662b7c5f22a0f905fd59e718ca05e"
+                                }
+                            ],
+                            "name": "Scholar Works @ Georgia State University"
+                        }
+                    ],
+                    "Title": "RESTRICTIVE DETERRENT EFFECTS OF A WARNING BANNER IN AN ATTACKED COMPUTER SYSTEM",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    },
+                    {
+                        "identifier": [],
+                        "name": "OpenCitations"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Amy Dezember"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Megan Stoltz"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2841-2627",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Lina Marmolejo"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "L. Caitlin Kanewske"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Kate Doyle Feingold"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Sean Wire"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Lauren Duhaime"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Carl Maupin"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::ff9f74b43e24234e260c8b579d76b2e4",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::ff9f74b43e24234e260c8b579d76b2e4"
+                        },
+                        {
+                            "ID": "10.1007/s11292-020-09425-y",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1007/s11292-020-09425-y"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::ff9f74b43e24234e260c8b579d76b2e4",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::ff9f74b43e24234e260c8b579d76b2e4"
+                        }
+                    ],
+                    "PublicationDate": "2020-05-07",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::b6149e66276a0d516b36243d279022f7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::b6149e66276a0d516b36243d279022f7"
+                                }
+                            ],
+                            "name": "Journal of Experimental Criminology"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "The lack of experimental research in criminology—evidence from Criminology and Justice Quarterly",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Piquero, Alex R."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Weisburd, David"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::89c673306b48b71c83de07b21619f6bb",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::89c673306b48b71c83de07b21619f6bb"
+                        },
+                        {
+                            "ID": "10.1007/978-0-387-77650-7",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1007/978-0-387-77650-7"
+                        },
+                        {
+                            "ID": "10072/41243",
+                            "IDScheme": "handle",
+                            "IDURL": "https://hdl.handle.net/10072/41243"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::89c673306b48b71c83de07b21619f6bb",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::89c673306b48b71c83de07b21619f6bb"
+                        }
+                    ],
+                    "PublicationDate": "2010-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|fairsharing_::e0f48a1058f0f0204b22d4a2fd6f18ae",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=fairsharing_::e0f48a1058f0f0204b22d4a2fd6f18ae"
+                                }
+                            ],
+                            "name": "Griffith Research Online"
+                        }
+                    ],
+                    "Title": "Handbook of Quantitative Criminology",
+                    "Type": "publication",
+                    "subType": "Book"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Thomas J. Holt"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::b43e813dae9ffe42891796ab92cde68f",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::b43e813dae9ffe42891796ab92cde68f"
+                        },
+                        {
+                            "ID": "10.1111/1745-9133.12315",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1111/1745-9133.12315"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::b43e813dae9ffe42891796ab92cde68f",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::b43e813dae9ffe42891796ab92cde68f"
+                        }
+                    ],
+                    "PublicationDate": "2017-08-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::66f311673d6313aab866d3700a6ae1ff",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::66f311673d6313aab866d3700a6ae1ff"
+                                }
+                            ],
+                            "name": "Criminology & Public Policy"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "On the Value of Honeypots to Produce Policy Recommendations",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::cf7751ccefd2309ea2dbd4528d224438",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::cf7751ccefd2309ea2dbd4528d224438"
+                        },
+                        {
+                            "ID": "10.4324/9781315709826",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.4324/9781315709826"
+                        },
+                        {
+                            "ID": "50|doi_________::cf7751ccefd2309ea2dbd4528d224438",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::cf7751ccefd2309ea2dbd4528d224438"
+                        }
+                    ],
+                    "PublicationDate": "2016-11-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Environmental Criminology and Crime Analysis",
+                    "Type": "publication",
+                    "subType": "Book"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Ronald D. Snee"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::c2200ca66222350e65ace4462f8b83f8",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::c2200ca66222350e65ace4462f8b83f8"
+                        },
+                        {
+                            "ID": "10.1080/00224065.1983.11978865",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1080/00224065.1983.11978865"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::c2200ca66222350e65ace4462f8b83f8",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::c2200ca66222350e65ace4462f8b83f8"
+                        }
+                    ],
+                    "PublicationDate": "1983-07-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::42c3a347e233449b3780f7e163816546",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::42c3a347e233449b3780f7e163816546"
+                                }
+                            ],
+                            "name": "Journal of Quality Technology"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Regression Diagnostics: Identifying Influential Data and Sources of Collinearity",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    },
+                    {
+                        "identifier": [],
+                        "name": "OpenCitations"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Leroy C. Gould"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::ff776aeb28e75fcc96521b2144e3d77d",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::ff776aeb28e75fcc96521b2144e3d77d"
+                        },
+                        {
+                            "ID": "10.2307/2575468",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.2307/2575468"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::ff776aeb28e75fcc96521b2144e3d77d",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::ff776aeb28e75fcc96521b2144e3d77d"
+                        }
+                    ],
+                    "PublicationDate": "1969-09-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::96d42f1a5ae3da8bfa1a1c4a7ca8718c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::96d42f1a5ae3da8bfa1a1c4a7ca8718c"
+                                }
+                            ],
+                            "name": "Social Forces"
+                        }
+                    ],
+                    "Title": "The Changing Structure of Property Crime in an Affluent Society",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    },
+                    {
+                        "identifier": [],
+                        "name": "OpenCitations"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "SCOTT DECKER"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "RICHARD WRIGHT"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4532-9312",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "ROBERT LOGIE"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::78298efc57faf62a9761a43396601d0e",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::78298efc57faf62a9761a43396601d0e"
+                        },
+                        {
+                            "ID": "10.1111/j.1745-9125.1993.tb01125.x",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1111/j.1745-9125.1993.tb01125.x"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::78298efc57faf62a9761a43396601d0e",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::78298efc57faf62a9761a43396601d0e"
+                        }
+                    ],
+                    "PublicationDate": "1993-02-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::24d6c4cc60c9446680a4bf6464f232cc",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::24d6c4cc60c9446680a4bf6464f232cc"
+                                }
+                            ],
+                            "name": "Criminology"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "PERCEPTUAL DETERRENCE AMONG ACTIVE RESIDENTIAL BURGLARS: A RESEARCH NOTE*",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2023-12-21",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    },
+                    {
+                        "identifier": [],
+                        "name": "OpenCitations"
+                    }
+                ],
+                "LinkPublicationDate": "2023-12-21",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Townsley, Michael"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-3055-7398",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Birks, Daniel"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-3385-0883",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Bernasco, Wim"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ruiter, Stijn"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Johnson, Shane D"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-1170-9299",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "White, Gentry"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-1711-2087",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Baum, Scott"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::080ef9406437c518d64e3c8bd0bad86e",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::080ef9406437c518d64e3c8bd0bad86e"
+                        },
+                        {
+                            "ID": "10.1177/0022427814541447",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1177/0022427814541447"
+                        },
+                        {
+                            "ID": "10.1177/0022427814541447",
+                            "IDScheme": "doi",
+                            "IDURL": "http://journals.sagepub.com/doi/pdf/10.1177/0022427814541447"
+                        },
+                        {
+                            "ID": "25866418",
+                            "IDScheme": "pmid",
+                            "IDURL": "https://pubmed.ncbi.nlm.nih.gov/25866418"
+                        },
+                        {
+                            "ID": "PMC4361488",
+                            "IDScheme": "pmc",
+                            "IDURL": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4361488"
+                        },
+                        {
+                            "ID": "1871.1/ef07b24d-5723-41ee-8da6-3ef5474e7717",
+                            "IDScheme": "handle",
+                            "IDURL": "https://hdl.handle.net/1871.1/ef07b24d-5723-41ee-8da6-3ef5474e7717"
+                        },
+                        {
+                            "ID": "10072/64981",
+                            "IDScheme": "handle",
+                            "IDURL": "https://hdl.handle.net/10072/64981"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::080ef9406437c518d64e3c8bd0bad86e",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::080ef9406437c518d64e3c8bd0bad86e"
+                        }
+                    ],
+                    "PublicationDate": "2014-07-31",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::bce33f125e9ef6044eb7bd498c74df3a",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::bce33f125e9ef6044eb7bd498c74df3a"
+                                }
+                            ],
+                            "name": "Journal of Research in Crime and Delinquency"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|opendoar____::eda80a3d5b344bc40f3bc04f65b7a357",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=opendoar____::eda80a3d5b344bc40f3bc04f65b7a357"
+                                }
+                            ],
+                            "name": "PubMed Central"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|opendoar____::5737c6ec2e0716f3d8a7a5c4e0de0d9a",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=opendoar____::5737c6ec2e0716f3d8a7a5c4e0de0d9a"
+                                }
+                            ],
+                            "name": "UCL Discovery"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|opendoar____::39059724f73a9969845dfe4146c5660e",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=opendoar____::39059724f73a9969845dfe4146c5660e"
+                                }
+                            ],
+                            "name": "Queensland University of Technology: QUT ePrints"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|fairsharing_::e0f48a1058f0f0204b22d4a2fd6f18ae",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=fairsharing_::e0f48a1058f0f0204b22d4a2fd6f18ae"
+                                }
+                            ],
+                            "name": "Griffith Research Online"
+                        }
+                    ],
+                    "Title": "Burglar Target Selection",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            }
+        ]
+    },
+    "targetPid": {
+        "currentPage": 0,
+        "totalLinks": 2,
+        "totalPages": 1,
+        "result": [
+            {
+                "HarvestDate": "2025-11-26",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    }
+                ],
+                "LinkPublicationDate": "2025-11-26",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [],
+                            "name": "Muhammad A. Aldhahery"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::3684022c89d65ecfb84c995641bfb14c",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::3684022c89d65ecfb84c995641bfb14c"
+                        },
+                        {
+                            "ID": "10.1109/ict4m68001.2025.11363548",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1109/ict4m68001.2025.11363548"
+                        },
+                        {
+                            "ID": "50|doi_________::3684022c89d65ecfb84c995641bfb14c",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::3684022c89d65ecfb84c995641bfb14c"
+                        }
+                    ],
+                    "PublicationDate": "2025-11-26",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Deep Learning for Classifying Service Priorities in Gmail Network Traffic",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2025-02-05",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Crossref"
+                    },
+                    {
+                        "identifier": [],
+                        "name": "OpenCitations"
+                    }
+                ],
+                "LinkPublicationDate": "2025-02-05",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "cites",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::bb8e8106a34a98aacec7cb76c8235e5c",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::bb8e8106a34a98aacec7cb76c8235e5c"
+                        },
+                        {
+                            "ID": "10.1080/01639625.2025.2459699",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1080/01639625.2025.2459699"
+                        },
+                        {
+                            "ID": "1871.1/5b1019cc-65d5-483d-b170-63e12e985fb6",
+                            "IDScheme": "handle",
+                            "IDURL": "https://hdl.handle.net/1871.1/5b1019cc-65d5-483d-b170-63e12e985fb6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::bb8e8106a34a98aacec7cb76c8235e5c",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::bb8e8106a34a98aacec7cb76c8235e5c"
+                        }
+                    ],
+                    "PublicationDate": "2025-02-05",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::17fcfff9c8060951f48c133b2d20cdf4",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::17fcfff9c8060951f48c133b2d20cdf4"
+                                }
+                            ],
+                            "name": "Deviant Behavior"
+                        }
+                    ],
+                    "Title": "Rational Choice on a Hacker Forum: The Effect of Risk and Reward Cues on Target Selection for Account Hijacking",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-7834-495x",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Danielle Stibbe"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-2872-2710",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Stijn Ruiter"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0529-3175",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Wouter Steenbeek"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                },
+                                {
+                                    "ID": "0000-0002-2156-0213",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Asier Moneva"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "10.31219/osf.io/crj5m",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.31219/osf.io/crj5m"
+                        },
+                        {
+                            "ID": "10.1016/j.chbr.2024.100410",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1016/j.chbr.2024.100410"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::a7264caec40b2d327a89dcb3a397c121",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::a7264caec40b2d327a89dcb3a397c121"
+                        }
+                    ],
+                    "PublicationDate": "2023-12-21",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|doajarticles::b7ef04d7be83c535a310a4b25da5be98",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=doajarticles::b7ef04d7be83c535a310a4b25da5be98"
+                                }
+                            ],
+                            "name": "Computers in Human Behavior Reports"
+                        }
+                    ],
+                    "Title": "Sweeter than Honey: Are Gmail accounts associated with greater rewards at a higher risk of hijacking?",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            }
+        ]
+    }
+}

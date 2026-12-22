@@ -1,0 +1,904 @@
+{
+    "source_dataset": {
+        "currentPage": 0,
+        "totalLinks": 1,
+        "totalPages": 1,
+        "result": [
+            {
+                "HarvestDate": "2014-05-09",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2014-05-09",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "hasamongtopnsimilardocuments",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ralf Haiges"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Piyush Deokar"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0661-5519",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Karl O. Christe"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "10.1002/zaac.201400141",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1002/zaac.201400141"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        }
+                    ],
+                    "PublicationDate": "2014-05-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7"
+                                }
+                            ],
+                            "name": "Zeitschrift für anorganische und allgemeine Chemie"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Adduct Formation of Tantalum(V)‐ and Niobium(V) Fluoride with Neutral Group 15 Donor Ligands, an Example for Ligand Induced Self‐Ionization",
+                    "Type": "publication",
+                    "subType": "Article"
+                },
+                "target": {
+                    "Creator": [],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::733612650d31fb5e4dd1d7f6cb0fc096",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::733612650d31fb5e4dd1d7f6cb0fc096"
+                        },
+                        {
+                            "ID": "10.17188/1190191",
+                            "IDScheme": "doi",
+                            "IDURL": "https://dx.doi.org/10.17188/1190191"
+                        },
+                        {
+                            "ID": "50|doi_________::733612650d31fb5e4dd1d7f6cb0fc096",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::733612650d31fb5e4dd1d7f6cb0fc096"
+                        }
+                    ],
+                    "PublicationDate": "2020-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Materials Data on NbF4 by Materials Project",
+                    "Type": "dataset",
+                    "subType": "Dataset"
+                }
+            }
+        ]
+    },
+    "source_software": {
+        "currentPage": 0,
+        "totalLinks": 0,
+        "totalPages": 0,
+        "result": []
+    },
+    "source_other": {
+        "currentPage": 0,
+        "totalLinks": 0,
+        "totalPages": 0,
+        "result": []
+    },
+    "target_dataset": {
+        "currentPage": 0,
+        "totalLinks": 5,
+        "totalPages": 1,
+        "result": [
+            {
+                "HarvestDate": "2014-01-01",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Datacite"
+                    }
+                ],
+                "LinkPublicationDate": "2014-01-01",
+                "RelationshipType": {
+                    "Name": "IsSupplementTo",
+                    "SubType": "issupplementto",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Haiges, R."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Deokar, P."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Christe, K."
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::94592bbf41cdee1ba75dd8b04e308314",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::94592bbf41cdee1ba75dd8b04e308314"
+                        },
+                        {
+                            "ID": "10.5517/cc125cxj",
+                            "IDScheme": "doi",
+                            "IDURL": "https://dx.doi.org/10.5517/cc125cxj"
+                        },
+                        {
+                            "ID": "50|doi_________::94592bbf41cdee1ba75dd8b04e308314",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::94592bbf41cdee1ba75dd8b04e308314"
+                        }
+                    ],
+                    "PublicationDate": "2014-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|re3data_____::9fd1d79973f7fda60cbe1d82e3819a68",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=re3data_____::9fd1d79973f7fda60cbe1d82e3819a68"
+                                }
+                            ],
+                            "name": "The Cambridge Structural Database"
+                        }
+                    ],
+                    "Title": "CCDC 988277: Experimental Crystal Structure Determination",
+                    "Type": "dataset",
+                    "subType": "Dataset"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ralf Haiges"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Piyush Deokar"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0661-5519",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Karl O. Christe"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "10.1002/zaac.201400141",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1002/zaac.201400141"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        }
+                    ],
+                    "PublicationDate": "2014-05-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7"
+                                }
+                            ],
+                            "name": "Zeitschrift für anorganische und allgemeine Chemie"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Adduct Formation of Tantalum(V)‐ and Niobium(V) Fluoride with Neutral Group 15 Donor Ligands, an Example for Ligand Induced Self‐Ionization",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2014-01-01",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Datacite"
+                    }
+                ],
+                "LinkPublicationDate": "2014-01-01",
+                "RelationshipType": {
+                    "Name": "IsSupplementTo",
+                    "SubType": "issupplementto",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Haiges, R."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Deokar, P."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Christe, K."
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::f51dd4988674fd76cbb7b80084c51cba",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::f51dd4988674fd76cbb7b80084c51cba"
+                        },
+                        {
+                            "ID": "10.5517/cc125cvg",
+                            "IDScheme": "doi",
+                            "IDURL": "https://dx.doi.org/10.5517/cc125cvg"
+                        },
+                        {
+                            "ID": "50|doi_________::f51dd4988674fd76cbb7b80084c51cba",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::f51dd4988674fd76cbb7b80084c51cba"
+                        }
+                    ],
+                    "PublicationDate": "2014-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|re3data_____::9fd1d79973f7fda60cbe1d82e3819a68",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=re3data_____::9fd1d79973f7fda60cbe1d82e3819a68"
+                                }
+                            ],
+                            "name": "The Cambridge Structural Database"
+                        }
+                    ],
+                    "Title": "CCDC 988275: Experimental Crystal Structure Determination",
+                    "Type": "dataset",
+                    "subType": "Dataset"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ralf Haiges"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Piyush Deokar"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0661-5519",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Karl O. Christe"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "10.1002/zaac.201400141",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1002/zaac.201400141"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        }
+                    ],
+                    "PublicationDate": "2014-05-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7"
+                                }
+                            ],
+                            "name": "Zeitschrift für anorganische und allgemeine Chemie"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Adduct Formation of Tantalum(V)‐ and Niobium(V) Fluoride with Neutral Group 15 Donor Ligands, an Example for Ligand Induced Self‐Ionization",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2014-01-01",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Datacite"
+                    }
+                ],
+                "LinkPublicationDate": "2014-01-01",
+                "RelationshipType": {
+                    "Name": "IsSupplementTo",
+                    "SubType": "issupplementto",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Haiges, R."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Deokar, P."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Christe, K."
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::d248e95aa65a757ddd497439f902890c",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::d248e95aa65a757ddd497439f902890c"
+                        },
+                        {
+                            "ID": "10.5517/cc125cwh",
+                            "IDScheme": "doi",
+                            "IDURL": "https://dx.doi.org/10.5517/cc125cwh"
+                        },
+                        {
+                            "ID": "50|doi_________::d248e95aa65a757ddd497439f902890c",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::d248e95aa65a757ddd497439f902890c"
+                        }
+                    ],
+                    "PublicationDate": "2014-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|re3data_____::9fd1d79973f7fda60cbe1d82e3819a68",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=re3data_____::9fd1d79973f7fda60cbe1d82e3819a68"
+                                }
+                            ],
+                            "name": "The Cambridge Structural Database"
+                        }
+                    ],
+                    "Title": "CCDC 988276: Experimental Crystal Structure Determination",
+                    "Type": "dataset",
+                    "subType": "Dataset"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ralf Haiges"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Piyush Deokar"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0661-5519",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Karl O. Christe"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "10.1002/zaac.201400141",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1002/zaac.201400141"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        }
+                    ],
+                    "PublicationDate": "2014-05-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7"
+                                }
+                            ],
+                            "name": "Zeitschrift für anorganische und allgemeine Chemie"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Adduct Formation of Tantalum(V)‐ and Niobium(V) Fluoride with Neutral Group 15 Donor Ligands, an Example for Ligand Induced Self‐Ionization",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2014-01-01",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "Datacite"
+                    }
+                ],
+                "LinkPublicationDate": "2014-01-01",
+                "RelationshipType": {
+                    "Name": "IsSupplementTo",
+                    "SubType": "issupplementto",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Haiges, R."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Deokar, P."
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Christe, K."
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::02c45651c3833c3606b2a25ae15021af",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::02c45651c3833c3606b2a25ae15021af"
+                        },
+                        {
+                            "ID": "10.5517/cc125cyk",
+                            "IDScheme": "doi",
+                            "IDURL": "https://dx.doi.org/10.5517/cc125cyk"
+                        },
+                        {
+                            "ID": "50|doi_________::02c45651c3833c3606b2a25ae15021af",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::02c45651c3833c3606b2a25ae15021af"
+                        }
+                    ],
+                    "PublicationDate": "2014-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|re3data_____::9fd1d79973f7fda60cbe1d82e3819a68",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=re3data_____::9fd1d79973f7fda60cbe1d82e3819a68"
+                                }
+                            ],
+                            "name": "The Cambridge Structural Database"
+                        }
+                    ],
+                    "Title": "CCDC 988278: Experimental Crystal Structure Determination",
+                    "Type": "dataset",
+                    "subType": "Dataset"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ralf Haiges"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Piyush Deokar"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0661-5519",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Karl O. Christe"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "10.1002/zaac.201400141",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1002/zaac.201400141"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        }
+                    ],
+                    "PublicationDate": "2014-05-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7"
+                                }
+                            ],
+                            "name": "Zeitschrift für anorganische und allgemeine Chemie"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Adduct Formation of Tantalum(V)‐ and Niobium(V) Fluoride with Neutral Group 15 Donor Ligands, an Example for Ligand Induced Self‐Ionization",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            },
+            {
+                "HarvestDate": "2020-01-01",
+                "LicenseURL": null,
+                "LinkProvider": [
+                    {
+                        "identifier": [],
+                        "name": "OpenAIRE"
+                    }
+                ],
+                "LinkPublicationDate": "2020-01-01",
+                "RelationshipType": {
+                    "Name": "IsRelatedTo",
+                    "SubType": "hasamongtopnsimilardocuments",
+                    "SubTypeSchema": "datacite"
+                },
+                "source": {
+                    "Creator": [],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_________::733612650d31fb5e4dd1d7f6cb0fc096",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::733612650d31fb5e4dd1d7f6cb0fc096"
+                        },
+                        {
+                            "ID": "10.17188/1190191",
+                            "IDScheme": "doi",
+                            "IDURL": "https://dx.doi.org/10.17188/1190191"
+                        },
+                        {
+                            "ID": "50|doi_________::733612650d31fb5e4dd1d7f6cb0fc096",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_________::733612650d31fb5e4dd1d7f6cb0fc096"
+                        }
+                    ],
+                    "PublicationDate": "2020-01-01",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Materials Data on NbF4 by Materials Project",
+                    "Type": "dataset",
+                    "subType": "Dataset"
+                },
+                "target": {
+                    "Creator": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-4151-3593",
+                                    "IDScheme": "orcid",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Ralf Haiges"
+                        },
+                        {
+                            "identifier": [],
+                            "name": "Piyush Deokar"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "0000-0003-0661-5519",
+                                    "IDScheme": "orcid_pending",
+                                    "IDURL": null
+                                }
+                            ],
+                            "name": "Karl O. Christe"
+                        }
+                    ],
+                    "Identifier": [
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "10.1002/zaac.201400141",
+                            "IDScheme": "doi",
+                            "IDURL": "https://doi.org/10.1002/zaac.201400141"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        },
+                        {
+                            "ID": "50|doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6",
+                            "IDScheme": "openaireIdentifier",
+                            "IDURL": "https://explore.openaire.eu/search/result?id=doi_dedup___::3c06fc02e9b6be379448e9bcf2cfc8c6"
+                        }
+                    ],
+                    "PublicationDate": "2014-05-09",
+                    "Publisher": [
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=issn___print::2c9cb4c4e58e36c480dadf4d5cffedc7"
+                                }
+                            ],
+                            "name": "Zeitschrift für anorganische und allgemeine Chemie"
+                        },
+                        {
+                            "identifier": [
+                                {
+                                    "ID": "10|openaire____::55045bd2a65019fd8e6741a755395c8c",
+                                    "IDScheme": "OpenAIRE Identifier",
+                                    "IDURL": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::55045bd2a65019fd8e6741a755395c8c"
+                                }
+                            ],
+                            "name": "Unknown Repository"
+                        }
+                    ],
+                    "Title": "Adduct Formation of Tantalum(V)‐ and Niobium(V) Fluoride with Neutral Group 15 Donor Ligands, an Example for Ligand Induced Self‐Ionization",
+                    "Type": "publication",
+                    "subType": "Article"
+                }
+            }
+        ]
+    },
+    "target_software": {
+        "currentPage": 0,
+        "totalLinks": 0,
+        "totalPages": 0,
+        "result": []
+    },
+    "target_other": {
+        "currentPage": 0,
+        "totalLinks": 0,
+        "totalPages": 0,
+        "result": []
+    }
+}

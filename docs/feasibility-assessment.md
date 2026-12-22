@@ -21,6 +21,10 @@ Additional experiments were conducted on individual publications
 and associated research repositories to investigate specific
 retrieval mechanisms.
 
+The OpenAIRE experiment included an additional reference
+publication and a positive control with known supplementary
+datasets, bringing its sample to 14 publications.
+
 The experiments were implemented in Python and are maintained
 in the `experiments/` directory.
 
@@ -69,6 +73,14 @@ and retrieval mechanisms that may vary between publishers.
 OpenAlex demonstrated the broadest coverage of the information
 required by the MVP among the investigated metadata providers.
 
+Further investigation demonstrated that individual publications
+may have multiple associated manuscript locations, including
+published versions, accepted manuscripts, and preprints.
+
+OpenAlex's open access classification may reflect the
+availability of alternative manuscript versions, including
+preprints, even when the publisher's version is restricted.
+
 ### 3.4 PDF Retrieval
 
 The first available published-version PDF link was tested
@@ -81,6 +93,10 @@ for each eligible publication.
 
 The findings demonstrate that open access status does not
 guarantee programmatic manuscript accessibility.
+
+The potential improvement in coverage through alternative
+manuscript locations, accepted manuscripts, and preprints
+remains to be established.
 
 ### 3.5 PDF Text Extraction
 
@@ -129,7 +145,67 @@ The experiment demonstrated the feasibility of retrieving
 registration evidence and discovering associated research
 outputs through identified OSF links.
 
-### 3.8 Operational Constraints
+File names alone were insufficient to establish the nature,
+quality, or completeness of shared research outputs.
+
+### 3.8 DataCite
+
+The DataCite REST API was investigated for discovering research
+outputs through reverse DOI searches using related identifiers.
+
+Retrieval attempts were unsuccessful during the experiment.
+Consequently, no conclusions could be drawn regarding coverage
+or suitability.
+
+Direct integration is deferred because OpenAIRE incorporates
+DataCite metadata, although their respective coverage may differ.
+
+### 3.9 OpenAIRE ScholeXplorer
+
+ScholeXplorer was investigated as a supplementary mechanism
+for discovering research outputs independently of manuscript
+accessibility.
+
+The experimental sample included 13 reference publications
+and one positive control with known supplementary datasets.
+
+Incoming relationships were investigated for three resource
+types: datasets, software, and other research products.
+
+| Finding | Result |
+|---|---:|
+| Publications investigated | 14 |
+| Publications with retrieved relationships | 5 |
+| Retrieved relationships | 50 |
+| Supplementary relationships | 6 |
+| Citation relationships | 42 |
+| Similarity relationships | 1 |
+| Compilation relationships | 1 |
+
+Two additional relationships remained unexamined due to
+pagination.
+
+Supplementary relationships were identified for two of the
+13 reference publications and the positive control. All four
+known supplementary datasets associated with the positive
+control were successfully identified.
+
+No explicitly supplementary software relationships were
+identified. Several software packages were classified as
+datasets, and known OSF resources were not consistently
+identified.
+
+The experiment demonstrated that relationship semantics are
+essential for distinguishing supplementary research outputs
+from citations and similarity-based associations.
+
+Resource classifications alone are insufficient to establish
+the availability of research data, analysis code, or materials.
+
+ScholeXplorer is therefore considered a potential supplementary
+source of evidence discovery.
+
+### 3.10 Operational Constraints
 
 The investigated information providers were assessed with
 respect to cost, authentication requirements, rate limits,
@@ -137,13 +213,16 @@ and access restrictions.
 
 | Provider | Cost | Authentication | Rate limits |
 |---|---|---|---|
-| [OpenAlex][1] | Free individual DOI lookups | Optional API key | 10 requests/s anonymously, 30 requests/s with a free key |
+| [OpenAlex][1] | Free basic DOI lookups | Optional API key | 10 requests/s anonymously, 30 requests/s with a free key |
 | [Crossref][2] | Free public metadata | Optional contact email | 5 to 10 single-record requests/s |
 | [OSF][3] | Free public resources | None for tested public resources | Unconfirmed |
 | [Europe PMC][4] | Public API access | None for tested requests | Unconfirmed |
-| [Elsevier][5] | Entitlement-dependent | Required for full-text API access | Rate limiting observed |
+| [Elsevier][5] | Entitlement-dependent | Full-text access may require credentials | Rate limiting observed |
+| [DataCite][6] | Free public metadata | Optional authentication | 500 to 3,000 requests per five minutes per IP address [7] |
+| [OpenAIRE][8] | Free public metadata | Optional authentication | 60 requests/hour anonymously, 7,200 requests/hour authenticated [9] |
 
-Provider documentation was consulted on December 21, 2026.
+Provider documentation was consulted on December 21 and 22, 2026.
+Operational constraints may change over time.
 
 The experiments identified the following access restrictions:
 
@@ -154,6 +233,11 @@ The experiments identified the following access restrictions:
   or access entitlements.
 - Repository content may be private, restricted, or embargoed.
 - External services may become temporarily unavailable.
+- Multiple API requests per publication may substantially
+  reduce the number of publications that can be processed
+  within provider rate limits.
+- External information providers may impose attribution
+  and reuse requirements.
 
 The MVP will prioritize publicly accessible resources and
 services that do not require paid subscriptions.
@@ -163,7 +247,8 @@ managed securely without requiring users to authenticate
 with external information providers.
 
 The application will respect access restrictions, provider
-rate limits, and temporary service unavailability.
+rate limits, attribution requirements, and temporary service
+unavailability.
 
 ## 4. Selected Technical Approach
 
@@ -174,53 +259,131 @@ are selected for the MVP.
 
 | Source | Purpose | Priority |
 |---|---|---|
-| OpenAlex | Bibliographic metadata, open access status, preprint discovery, and manuscript locations | Primary |
+| OpenAlex | Bibliographic metadata, abstracts, open access classification, preprint discovery, and manuscript locations | Primary |
 | OSF | Registration evidence and associated research outputs | Conditional |
-| PDF extraction (`pypdf`) | Identification of manuscript-based evidence | Conditional |
+| PDF extraction (`pypdf`) | Identification of manuscript-based evidence and repository links | Conditional |
+| OpenAIRE ScholeXplorer | Supplementary research output discovery | Optional |
 | Crossref | Fallback bibliographic metadata retrieval | Optional |
 
 Conditional retrieval depends on the availability and
 accessibility of the relevant information sources.
 
-Crossref integration may be implemented if development
-time permits.
+Optional integrations may be implemented if their demonstrated
+benefits justify the additional development and operational
+complexity.
 
 ### 4.2 Retrieval Strategy
 
 The MVP will follow the following retrieval sequence:
 
 1. Validate and normalize the submitted DOI.
-2. Retrieve publication metadata from OpenAlex.
-3. Identify available open access information, potential
-   preprints, manuscript locations, and repository links.
-4. Retrieve accessible and eligible published manuscripts
-   where available.
-5. Identify relevant open science statements and repository
+2. Retrieve publication metadata from OpenAlex and verify
+   publication identity.
+3. Identify reported open access status, potential preprints,
+   and available manuscript locations.
+4. Examine available abstracts and metadata for open science
+   statements and repository links.
+5. Attempt to retrieve publicly accessible manuscript versions
+   in the following order of preference:
+   - Published version.
+   - Accepted manuscript.
+   - Submitted manuscript or preprint.
+6. Extract text from the first successfully retrieved
+   manuscript containing usable text.
+7. Identify relevant open science statements and repository
    links using straightforward rule-based procedures.
-6. Retrieve publicly accessible OSF information when relevant
+8. Retrieve publicly accessible OSF information when relevant
    links are identified.
-7. Consolidate and present the retrieved evidence.
+9. Retrieve supplementary research output relationships
+   through OpenAIRE when enabled.
+10. Consolidate and present the retrieved evidence.
+
+Evidence discovery will operate independently of the reported
+open access classification.
 
 Unsuccessful retrieval from an individual information source
 should not prevent the presentation of information successfully
 retrieved from other sources.
+
+Manuscript content will be processed in memory without
+permanent storage.
 
 ### 4.3 Evidence Handling
 
 The MVP will:
 
 - Rely on publicly accessible and traceable information.
+- Adopt the reported OpenAlex open access classification.
+- Identify potential preprints independently of the reported
+  open access classification.
+- Retain the manuscript version associated with retrieved
+  evidence.
 - Distinguish reported adoption from verified adoption.
 - Require explicit evidence before indicating non-adoption.
 - Preserve and communicate conflicting evidence.
 - Distinguish missing evidence from unsuccessful retrieval.
 - Provide references to the original information sources.
-- Avoid inferring adoption from isolated keyword occurrences
-  or ambiguous file names.
+- Avoid inferring adoption from isolated keyword occurrences,
+  ambiguous file names, or resource classifications.
+- Distinguish supplementary research outputs from unrelated
+  citations and similarity-based relationships.
 - Respect external access restrictions and rate limits.
 
 The assessment of individual indicators will remain conditional
 on the availability of sufficient evidence.
+
+### 4.4 Indicator Classification Decisions
+
+#### Open Access
+
+Open access classification will follow the status reported
+by OpenAlex.
+
+| OpenAlex classification | OpenTrace status |
+|---|---|
+| Gold | Open |
+| Diamond | Open |
+| Hybrid | Open |
+| Bronze | Open |
+| Green | Open |
+| Closed | Closed |
+| Missing classification | Insufficient evidence |
+
+The original classification and available access URL will be
+retained.
+
+Reported open access does not guarantee programmatic access
+to the manuscript.
+
+#### Preprints
+
+Potential preprint evidence will be identified when a
+manuscript location meets all of the following conditions:
+
+- Classified as a submitted manuscript.
+- Reported as publicly accessible.
+- Associated with an available landing page or PDF URL.
+
+The MVP will display the first qualifying preprint location.
+
+The absence of a qualifying location will be interpreted as
+insufficient evidence.
+
+Open access and preprint indicators may be supported by the
+same manuscript location.
+
+#### Associated Research Outputs
+
+Supplementary research output relationships may provide
+evidence of associated datasets, software, or research
+materials.
+
+Multiple distinct supplementary resources may be associated
+with a single publication.
+
+The identification of an associated resource does not
+independently establish its public accessibility, contents,
+or relevance to a specific open science indicator.
 
 ## 5. Limitations and Deferred Development
 
@@ -230,13 +393,18 @@ The following limitations have been identified:
 
 - Incomplete or inconsistent metadata supplied by external
   information providers.
-- Limited programmatic accessibility of published manuscripts.
+- Limited programmatic accessibility of manuscripts.
 - Dependence on external service availability and rate limits.
 - Variability in manuscript formatting and repository structures.
 - Limited contextual interpretation through rule-based
   identification.
 - Dependence on discoverable links between publications
   and associated research outputs.
+- Potential discrepancies between manuscript versions.
+- Inconsistent resource classifications across information
+  providers.
+- Potential differences in evidence coverage between
+  publicly accessible and restricted publications.
 
 These limitations may reduce evidence coverage and will be
 communicated transparently where relevant.
@@ -252,6 +420,9 @@ The following functionality is deferred to future versions:
 - Independent validation of ambiguous manuscript versions.
 - Optical character recognition for scanned manuscripts.
 - Advanced classification of repository contents.
+- Advanced deduplication of research output locations.
+- Comprehensive reconciliation of conflicting manuscript versions.
+- Direct DataCite integration.
 - Integration with Europe PMC.
 - Publisher-specific API integrations.
 - Integration with additional research repositories.
@@ -263,12 +434,19 @@ of the MVP.
 ## 6. Feasibility Conclusion
 
 The experiments demonstrate that the core information retrieval
-and evidence presentation objectives of OpenTrace are technically
-feasible within a restricted MVP scope.
+objectives of OpenTrace are technically feasible within a
+restricted MVP scope.
 
 OpenAlex provides a suitable primary information source,
-supplemented by conditional OSF integration and PDF text
-extraction.
+supplemented by conditional OSF integration, PDF text extraction,
+and potentially OpenAIRE research output discovery.
+
+The experiments demonstrate the importance of combining
+multiple evidence sources. Publication metadata and abstracts
+may contain relevant information even when manuscripts cannot
+be retrieved. Conversely, manuscript content may identify
+research outputs that are absent from scholarly metadata
+and relationship databases.
 
 The principal technical limitation is the availability and
 accessibility of publication-specific evidence. Comprehensive
@@ -287,10 +465,8 @@ The MVP will prioritize:
 The software architecture should support future extensions
 while minimizing unnecessary implementation complexity.
 
-The feasibility assessment supports progression to software
-architecture and implementation, subject to the documented
-limitations and scope decisions.
-
+The feasibility assessment supports continued implementation,
+subject to the documented limitations and scope decisions.
 
 ## 7. References
 
@@ -299,9 +475,21 @@ limitations and scope decisions.
 - [OSF API documentation][3]
 - [Europe PMC RESTful Web Service][4]
 - [Elsevier Article Retrieval API][5]
+- [DataCite REST API documentation][6]
+- [DataCite API rate limits][7]
+- [OpenAIRE ScholeXplorer API documentation][8]
+- [OpenAIRE API terms of use][9]
+- [OpenAlex open access classifications][10]
+- [OpenAlex manuscript locations][11]
 
 [1]: https://help.openalex.org/api/authentication/
 [2]: https://www.crossref.org/blog/announcing-changes-to-rest-api-rate-limits/
 [3]: https://developer.osf.io/
 [4]: https://europepmc.org/RestfulWebService
 [5]: https://dev.elsevier.com/documentation/ArticleRetrievalAPI.wadl
+[6]: https://support.datacite.org/docs/api
+[7]: https://support.datacite.org/docs/rate-limit
+[8]: https://graph.openaire.eu/docs/apis/scholexplorer/api/
+[9]: https://graph.openaire.eu/docs/apis/terms/
+[10]: https://help.openalex.org/data/works/open-access/
+[11]: https://help.openalex.org/data/locations/
