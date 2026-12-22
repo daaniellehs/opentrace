@@ -1,4 +1,4 @@
-"""Define and validate the structure of publication requests and responses."""
+"""Define publication requests, bibliographic metadata, and open science evidence."""
 
 from pydantic import BaseModel
 
@@ -22,10 +22,9 @@ class Author(BaseModel):
     orcid: str | None = None
 
 
-class PublicationResponse(BaseModel):
-    """Represent standardized publication metadata."""
+class PublicationMetadata(BaseModel):
+    """Represent standardized bibliographic metadata."""
 
-    # Publication identifiers and bibliographic information.
     doi: str
     title: str | None = None
     authors: list[Author]
@@ -33,6 +32,26 @@ class PublicationResponse(BaseModel):
     abstract: str | None = None
     publication_outlet: str | None = None
     publication_type: str | None = None
-
-    # Identify the metadata provider for traceability.
     source: str
+
+
+class OpenAccessEvidence(BaseModel):
+    """Represent reported open access information."""
+
+    is_open: bool | None = None
+    category: str | None = None
+    url: str | None = None
+    source: str
+
+
+class OpenScienceEvidence(BaseModel):
+    """Group open science indicators and their supporting evidence."""
+
+    open_access: OpenAccessEvidence | None = None
+
+
+class PublicationResponse(BaseModel):
+    """Combine bibliographic metadata and open science evidence."""
+
+    metadata: PublicationMetadata
+    evidence: OpenScienceEvidence
