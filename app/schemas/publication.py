@@ -16,14 +16,14 @@ class DOIResponse(BaseModel):
 
 
 class Author(BaseModel):
-    """Represent an individual author and their optional ORCID."""
+    """Represent an author and their optional ORCID."""
 
     name: str
     orcid: str | None = None
 
 
 class PublicationMetadata(BaseModel):
-    """Represent standardized bibliographic metadata."""
+    """Represent bibliographic metadata."""
 
     doi: str
     title: str | None = None
@@ -36,7 +36,7 @@ class PublicationMetadata(BaseModel):
 
 
 class OpenAccessEvidence(BaseModel):
-    """Represent reported open access information."""
+    """Report access to accepted or published versions under OpenTrace rules."""
 
     is_open: bool | None = None
     category: str | None = None
@@ -44,10 +44,26 @@ class OpenAccessEvidence(BaseModel):
     source: str
 
 
+class PreprintLocation(BaseModel):
+    """Represent a potential preprint location."""
+
+    repository: str | None = None
+    url: str
+
+
+class PreprintEvidence(BaseModel):
+    """Represent reported preprint evidence."""
+
+    identified: bool | None = None
+    locations: list[PreprintLocation]
+    source: str
+
+
 class OpenScienceEvidence(BaseModel):
-    """Group open science indicators and their supporting evidence."""
+    """Group open science indicators."""
 
     open_access: OpenAccessEvidence | None = None
+    preprint: PreprintEvidence | None = None
 
 
 class PublicationResponse(BaseModel):

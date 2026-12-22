@@ -30,3 +30,6 @@ dist/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Unnecessary samples
+experiments/openalex_paper_with_preprint.js
