@@ -33,3 +33,9 @@ Thumbs.db
 
 # Unnecessary samples
 experiments/openalex_paper_with_preprint.js
+
+# Local SQLite database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
