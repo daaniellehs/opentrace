@@ -1,21 +1,20 @@
 """Retrieve publication metadata and open science evidence from OpenAlex."""
 
-import asyncio
 import os
 from urllib.parse import quote
 
 import httpx
 from pydantic import ValidationError
 
+from app.integrations.http_client import (
+    REQUEST_TIMEOUT,
+    request_with_retries
+)
 from app.schemas import publication as schemas
 from app.services.doi import normalize_doi
 
+
 BASE_URL = "https://api.openalex.org/works/"
-MAX_ATTEMPTS = 3
-REQUEST_TIMEOUT = 10
-RETRYABLE_STATUS_CODES = {500, 502, 503, 504}
-
-
 class PublicationNotFoundError(Exception):
     """The publication could not be found."""
 
@@ -124,27 +123,6 @@ def parse_publication(
         open_access=parse_open_access(metadata), preprint=parse_preprint(metadata)
     )
     return schemas.PublicationResponse(metadata=publication_metadata, evidence=evidence)
-
-
-async def request_with_retries(
-    client: httpx.AsyncClient, url: str, headers: dict[str, str]
-) -> httpx.Response:
-    """Retry temporary failures using exponential backoff."""
-
-    for attempt in range(MAX_ATTEMPTS):
-        try:
-            response = await client.get(url, headers=headers)
-            if response.status_code not in RETRYABLE_STATUS_CODES:
-                return response
-            if "Retry-After" in response.headers or attempt == MAX_ATTEMPTS - 1:
-                return response
-        except (httpx.TimeoutException, httpx.ConnectError):
-            if attempt == MAX_ATTEMPTS - 1:
-                raise
-
-        await asyncio.sleep(2**attempt)
-
-    raise ProviderError("Maximum retrieval attempts exceeded.")
 
 
 async def fetch_metadata(doi: str) -> dict:

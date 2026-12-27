@@ -25,12 +25,21 @@ def split_statements(text: str) -> list[str]:
         if statement.strip()
     ]
 
-def extract_repository_urls(statement: str) -> list[str]:
-    """Extract unique OSF repository URLs."""
+def extract_repository_urls(*texts: str | None) -> list[str]:
+    """Extract unique, normalized OSF URLs across multiple sources."""
 
-    urls = OSF_URL_PATTERN.findall(statement)
+    urls = {}
 
-    return list(dict.fromkeys(urls))
+    for text in texts:
+
+        # Extract identifiers from available text.
+        for identifier in OSF_URL_PATTERN.findall(text or ""):
+
+            # Standardize URLs and eliminate duplicates.
+            url = f"https://osf.io/{identifier.lower()}"
+            urls[url] = None
+
+    return list(urls)
 
 
 def matches_patterns(

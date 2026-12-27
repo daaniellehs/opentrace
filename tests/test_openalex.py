@@ -49,7 +49,7 @@ def response(status, data=None):
 @pytest.fixture
 def mock_sleep():
     """Skip real delays between attempts."""
-    with patch("app.integrations.openalex.asyncio.sleep") as sleep:
+    with patch("app.integrations.http_client.asyncio.sleep") as sleep:
         yield sleep
 
 
