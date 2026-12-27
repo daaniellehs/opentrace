@@ -199,8 +199,23 @@ for indicator in OUTPUTS:
     ]
 
 
-# Identify supported OSF repository URLs.
+# Identify research materials provided through supplementary resources.
+POSITIVE_PATTERNS["open_materials"].extend([
+    r"\b(?:is|are) (?:available|provided|included|presented|"
+    r"described|reported) in (?:the )?supplementary materials?\b",
+
+    r"\b(?:can|may) be found in (?:the )?supplementary materials?\b",
+
+    r"\b(?:stimuli|questionnaires?|instruments?|protocols?|"
+    r"vignettes?|categories|interview guides?)\b"
+    r"[^.!?]{0,100}\b(?:available|provided|included|accessible)\b"
+    r"[^.!?]{0,50}\b(?:supplementary materials?|appendix|OSF)\b",
+])
+
+
+# Identify five-character OSF identifiers despite formatting artifacts.
 OSF_URL_PATTERN = re.compile(
-    r"https?://(?:www\.)?osf\.io/[a-z0-9]+/?",
-    re.IGNORECASE
+    r"\bhttps?://\s*(?:www\.)?osf\.io\s*/\s*"
+    r"([a-z0-9]{5})(?![\w-])",
+    re.IGNORECASE | re.ASCII,
 )

@@ -3,6 +3,7 @@
 from pydantic import BaseModel
 
 from app.schemas.evidence import IndicatorAssessment
+from app.schemas.osf import OSFDiscovery
 
 
 class PublicationRequest(BaseModel):
@@ -72,6 +73,7 @@ class OpenScienceEvidence(BaseModel):
     open_code: IndicatorAssessment | None = None
     open_data: IndicatorAssessment | None = None
     manuscript_status: str | None = None
+    osf: OSFDiscovery | None = None
 
 
 class PublicationResponse(BaseModel):

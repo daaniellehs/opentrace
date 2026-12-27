@@ -4,22 +4,23 @@ from datetime import datetime, timezone
 
 from app.integrations.openalex import (
     fetch_metadata,
-    standardize_publication
+    standardize_publication,
 )
 from app.schemas.evidence import Indicator
 from app.schemas.publication import PublicationResponse
 from app.services.doi import normalize_doi
 from app.services.evidence import classify_evidence, extract_evidence
 from app.services.manuscript import retrieve_manuscript
+from app.services.osf import inspect_osf, verified_evidence
 
 
-# Define indicators requiring textual evidence.
+# Define indicators requiring evidence assessment.
 INDICATORS: tuple[Indicator, ...] = (
     "preregistration",
     "registered_report",
     "open_materials",
     "open_code",
-    "open_data"
+    "open_data",
 )
 
 
@@ -33,9 +34,7 @@ async def get_publication(doi: str) -> PublicationResponse:
     metadata = await fetch_metadata(normalized_doi)
     metadata_time = datetime.now(timezone.utc)
 
-    publication = standardize_publication(
-        metadata, normalized_doi
-    )
+    publication = standardize_publication(metadata, normalized_doi)
 
     # Retrieve available manuscript content.
     manuscript = await retrieve_manuscript(metadata)
@@ -43,7 +42,15 @@ async def get_publication(doi: str) -> PublicationResponse:
 
     publication.evidence.manuscript_status = manuscript.status
 
-    # Assess each manuscript-based indicator independently.
+    # Discover associated OSF registrations and research outputs.
+    osf = await inspect_osf(
+        publication.metadata.abstract,
+        manuscript.text,
+    )
+
+    publication.evidence.osf = osf
+
+    # Assess each indicator independently.
     for indicator in INDICATORS:
         evidence = []
 
@@ -55,7 +62,7 @@ async def get_publication(doi: str) -> PublicationResponse:
                 source="Manuscript",
                 source_url=manuscript.url,
                 manuscript_format=manuscript.format,
-                manuscript_version=manuscript.version
+                manuscript_version=manuscript.version,
             )
 
             for item in manuscript_evidence:
@@ -69,7 +76,7 @@ async def get_publication(doi: str) -> PublicationResponse:
                 text=publication.metadata.abstract,
                 indicator=indicator,
                 source="Abstract (OpenAlex)",
-                source_url=f"https://doi.org/{normalized_doi}"
+                source_url=f"https://doi.org/{normalized_doi}",
             )
 
             for item in abstract_evidence:
@@ -77,14 +84,18 @@ async def get_publication(doi: str) -> PublicationResponse:
 
             evidence.extend(abstract_evidence)
 
-        # Consolidate evidence into an indicator assessment.
+        # Supplement reported evidence with OSF verification.
+        evidence.extend(
+            verified_evidence(osf, indicator, evidence)
+        )
+
+        # Consolidate evidence from all consulted sources.
         assessment = classify_evidence(
             indicator=indicator,
             evidence=evidence,
-            retrieval_complete=manuscript.status == "retrieved"
+            retrieval_complete=manuscript.status == "retrieved",
         )
 
-        # Assign the assessment to the corresponding response field.
         setattr(publication.evidence, indicator, assessment)
 
     return publication
