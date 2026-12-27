@@ -151,12 +151,12 @@ def verified_evidence(
     evidence = []
     seen = set()
 
-    # Identify repository links associated with reported adoption.
+    # Identify repository links associated with relevant manuscript claims.
     reported_urls = {
         url.rstrip("/")
         for item in reported
         if item.indicator == indicator
-        and item.status == "adoption_reported"
+        and item.status in {"adoption_reported", "not_adopted"}
         for url in item.repository_urls
     }
 

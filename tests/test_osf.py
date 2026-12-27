@@ -368,3 +368,40 @@ def test_successful_osf_retrieval():
 
     assert result["id"] == "abc12"
     assert result["type"] == "registrations"
+
+def test_conflicting_repository_evidence():
+    """Preserve contradictions between manuscript and OSF evidence."""
+
+    from app.services.evidence import classify_evidence
+
+    osf = create_discovery([])
+
+    osf.outputs.append(
+        OSFContainer(
+            project="yvfq5",
+            container_id="mbxh9",
+            container="Data",
+            candidates={"open_data": ["dataset.csv"]},
+        )
+    )
+
+    reported = [
+        Evidence(
+            indicator="open_data",
+            status="not_adopted",
+            statement="Data are not publicly available.",
+            source="Manuscript",
+            repository_urls=["https://osf.io/yvfq5"],
+        )
+    ]
+
+    verified = verified_evidence(osf, "open_data", reported)
+
+    result = classify_evidence(
+        "open_data",
+        reported + verified,
+        True,
+    )
+
+    assert result.status == "conflicting_evidence"
+    assert len(result.evidence) == 2
