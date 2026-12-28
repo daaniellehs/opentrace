@@ -126,6 +126,20 @@ establish successful retrieval or extraction.
 Independent retrieval of publicly accessible preprint
 manuscripts is deferred to future development.
 
+During subsequent application testing, a discrepancy was identified
+between OpenAlex metadata and publisher-reported accessibility.
+For [Simmons et al. (2011)](https://doi.org/10.1177/0956797611417632),
+OpenAlex classified the publication as closed, although the publisher
+provided free access to the full article.
+
+This observed false negative demonstrates that external open access
+classifications may underestimate actual accessibility. The underlying
+cause of the discrepancy could not be established.
+
+OpenTrace therefore presents closed classifications as
+"No open access identified" and retains the original provider
+classification and source information.
+
 ### 3.4 Direct PDF Retrieval
 
 The first available published-version PDF link was tested
