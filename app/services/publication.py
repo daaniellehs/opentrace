@@ -38,25 +38,29 @@ INDICATORS: tuple[Indicator, ...] = (
 )
 
 
-async def get_publication(doi: str) -> PublicationResponse:
+async def get_publication(
+    doi: str,
+    refresh: bool = False
+) -> PublicationResponse:
     """Retrieve a cached publication or perform a fresh assessment."""
 
     # Validate and normalize the submitted DOI.
     normalized_doi = normalize_doi(doi)
 
-    # Check for an existing, unexpired publication.
-    try:
-        cached = await asyncio.to_thread(
-            get_cached_publication,
-            normalized_doi,
-        )
+    # Use cached results unless a fresh assessment is requested.
+    if not refresh:
+        try:
+            cached = await asyncio.to_thread(
+                get_cached_publication,
+                normalized_doi,
+            )
 
-        if cached is not None and cached.metadata.doi == normalized_doi:
-            logger.info("Publication retrieved from cache.")
-            return cached
+            if cached is not None and cached.metadata.doi == normalized_doi:
+                logger.info("Publication retrieved from cache.")
+                return cached
 
-    except (SQLAlchemyError, ValidationError, ValueError):
-        logger.warning("Cache lookup failed. Continuing retrieval.")
+        except (SQLAlchemyError, ValidationError, ValueError):
+            logger.warning("Cache lookup failed. Continuing retrieval.")
 
     # Retrieve and standardize publication metadata.
     metadata = await fetch_metadata(normalized_doi)

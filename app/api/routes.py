@@ -24,7 +24,6 @@ router = APIRouter()
 def validate_doi(request: PublicationRequest) -> DOIResponse:
     """Validate and normalize a submitted DOI."""
 
-    # Validate the submitted DOI.
     try:
         normalized_doi = normalize_doi(request.doi)
 
@@ -39,13 +38,17 @@ def validate_doi(request: PublicationRequest) -> DOIResponse:
 
 @router.post("/search", response_model=PublicationResponse)
 async def search_publication(
-    request: PublicationRequest
+    request: PublicationRequest,
+    refresh: bool = False
 ) -> PublicationResponse:
-    """Retrieve publication metadata using a submitted DOI."""
+    """Retrieve publication information, optionally refreshing cached results."""
 
-    # Request publication metadata through the service layer.
+    # Request a fresh assessment when explicitly requested.
     try:
-        return await get_publication(request.doi)
+        return await get_publication(
+            request.doi,
+            refresh=refresh
+        )
 
     # Translate application exceptions into HTTP responses.
     except ValueError as error:
