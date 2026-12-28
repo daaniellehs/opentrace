@@ -1,7 +1,16 @@
-"""Coordinate publication retrieval and open science assessment."""
+"""Coordinate publication retrieval, caching, and open science assessment."""
 
+import asyncio
+import logging
 from datetime import datetime, timezone
 
+from pydantic import ValidationError
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.database.repository import (
+    get_cached_publication,
+    save_publication,
+)
 from app.integrations.openalex import (
     fetch_metadata,
     standardize_publication,
@@ -12,6 +21,10 @@ from app.services.doi import normalize_doi
 from app.services.evidence import classify_evidence, extract_evidence
 from app.services.manuscript import retrieve_manuscript
 from app.services.osf import inspect_osf, verified_evidence
+
+
+# Configure application logging.
+logger = logging.getLogger(__name__)
 
 
 # Define indicators requiring evidence assessment.
@@ -25,10 +38,24 @@ INDICATORS: tuple[Indicator, ...] = (
 
 
 async def get_publication(doi: str) -> PublicationResponse:
-    """Retrieve publication information and assess open science evidence."""
+    """Retrieve a cached publication or perform a fresh assessment."""
 
     # Validate and normalize the submitted DOI.
     normalized_doi = normalize_doi(doi)
+
+    # Check for an existing, unexpired publication.
+    try:
+        cached = await asyncio.to_thread(
+            get_cached_publication,
+            normalized_doi,
+        )
+
+        if cached is not None and cached.metadata.doi == normalized_doi:
+            logger.info("Publication retrieved from cache.")
+            return cached
+
+    except (SQLAlchemyError, ValidationError, ValueError):
+        logger.warning("Cache lookup failed. Continuing retrieval.")
 
     # Retrieve and standardize publication metadata.
     metadata = await fetch_metadata(normalized_doi)
@@ -98,4 +125,15 @@ async def get_publication(doi: str) -> PublicationResponse:
 
         setattr(publication.evidence, indicator, assessment)
 
-    return publication
+    # Avoid caching temporary retrieval failures.
+    manuscript_failed = manuscript.status == "failed"
+    osf_failed = osf is not None and bool(osf.warnings)
+
+    if not manuscript_failed and not osf_failed:
+        try:
+            await asyncio.to_thread(save_publication, publication)
+
+        except SQLAlchemyError:
+            logger.warning("Publication could not be cached.")
+
+    return publication  
