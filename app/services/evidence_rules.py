@@ -219,3 +219,50 @@ OSF_URL_PATTERN = re.compile(
     r"([a-z0-9]{5})(?![\w-])",
     re.IGNORECASE | re.ASCII,
 )
+
+# Identify numbered supplementary file descriptions.
+SUPPLEMENT_LABEL = r"S\d+\s+File\s*[.:]\s*"
+
+SUPPLEMENT_CAPTION = re.compile(
+    rf"((?<!\w){SUPPLEMENT_LABEL}[^.!?\n]+[.!?]?)",
+    re.IGNORECASE,
+)
+
+
+# Identify supplementary research data.
+POSITIVE_PATTERNS["open_data"].extend([
+    rf"^{SUPPLEMENT_LABEL}"
+    r"(?:synthetic|output|raw|processed|anonymi[sz]ed|"
+    r"de-?identified|replication|experimental|underlying) "
+    r"data(?: ?sets?)?\b",
+
+    rf"^{SUPPLEMENT_LABEL}"
+    r"(?:datasets?|data files?|interview transcripts?|"
+    r"survey responses|observations)\b",
+])
+
+
+# Identify supplementary analysis code.
+POSITIVE_PATTERNS["open_code"].extend([
+    rf"^{SUPPLEMENT_LABEL}"
+    r"(?:(?:R|Python|analysis|statistical|source|Stata) )?"
+    r"(?:code|scripts?|syntax|do-files?|"
+    r"computational notebooks?)\b",
+])
+
+
+# Identify supplementary research materials.
+POSITIVE_PATTERNS["open_materials"].extend([
+    rf"^{SUPPLEMENT_LABEL}"
+    r"(?:study materials|experimental materials|(?:experimental )?stimuli|"
+    r"questionnaires?|survey instruments?|interview guides?|"
+    r"vignettes?|experimental protocols?|instructions)\b",
+])
+
+
+# Identify explicit restrictions on data sharing.
+NEGATIVE_PATTERNS["open_data"].extend([
+    r"\b(?:raw |original |underlying )?data\b"
+    r"[^.!?]{0,100}\b(?:cannot|can not) be "
+    r"(?:made (?:publicly )?available|shared|released)\b",
+])

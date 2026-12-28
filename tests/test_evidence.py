@@ -378,3 +378,58 @@ def test_supplemented_research_outputs():
 
         assert len(evidence) == 1
         assert evidence[0].status == "adoption_reported"
+
+# Test supplementary file descriptions.
+@pytest.mark.parametrize(
+    "text, indicator",
+    [
+        ("S2 File.Synthetic data for analysis.", "open_data"),
+        ("S3 File. Raw dataset.", "open_data"),
+        ("S5 File.Output data by crime category.", "open_data"),
+        ("S8 File.R code for null test analyses.", "open_code"),
+        ("S9 File. Python script for analysis.", "open_code"),
+        ("S10 File.Questionnaire.", "open_materials"),
+        ("S11 File.Experimental stimuli.", "open_materials"),
+    ]
+)
+def test_supplementary_evidence(text, indicator):
+    """Recognize research outputs in supplementary file descriptions."""
+
+    evidence = extract_evidence(text, indicator, "Manuscript")
+
+    assert len(evidence) == 1
+    assert evidence[0].status == "adoption_reported"
+    assert evidence[0].statement == text
+
+
+def test_consecutive_supplementary_files():
+    """Preserve individual supplementary file descriptions."""
+
+    text = (
+        "S7 File.Output data by MSOA -sensitivity analysis."
+        "(CSV) S8 File.R code for null test analyses.(R)"
+    )
+
+    data = extract_evidence(text, "open_data", "Manuscript")
+    code = extract_evidence(text, "open_code", "Manuscript")
+
+    assert len(data) == 1
+    assert len(code) == 1
+    assert data[0].statement.startswith("S7 File.")
+    assert code[0].statement.startswith("S8 File.")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We analyzed synthetic data.",
+        "We used R code to conduct the analyses.",
+        "Participants completed a questionnaire.",
+        "S1 File.Data availability statement.",
+    ]
+)
+def test_insufficient_supplementary_evidence(text):
+    """Reject ordinary mentions without evidence of sharing."""
+
+    for indicator in ("open_data", "open_code", "open_materials"):
+        assert extract_evidence(text, indicator, "Manuscript") == []
