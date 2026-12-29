@@ -12,6 +12,34 @@ inspect the supporting evidence.
 
 ![OpenTrace publication assessment interface](docs/images/opentrace.png)
 
+## Live Application
+
+[Launch OpenTrace](https://opentrace.up.railway.app/)
+
+[Explore the API documentation](https://opentrace.up.railway.app/docs)
+
+The public demonstration is hosted on Railway. Initial requests
+may take longer when the application resumes after inactivity.
+
+### Usage Limits
+
+To manage external API consumption and maintain service
+availability, the public application applies the following
+limits per IP address.
+
+| Request type | Limit |
+|---|---|
+| Publication searches, including refreshes | 10 per minute |
+| Forced assessment refreshes | 3 per minute |
+
+Requests exceeding these limits receive an HTTP 429 response
+indicating the remaining waiting time.
+
+The public application is intended for individual publication
+assessments. Researchers interested in larger-scale use are
+encouraged to install OpenTrace locally and configure their
+own API credentials.
+
 ## Motivation
 
 Information about open science practices is frequently distributed
