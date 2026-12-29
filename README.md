@@ -356,7 +356,29 @@ Assessments should be interpreted alongside the original sources.
 
 ## Author
 
-Danielle van Westbroek-Stibbe
+Danielle Stibbe
+
+## License
+
+OpenTrace is distributed under the
+[Mozilla Public License 2.0](LICENSE).
+
+The source code may be used, modified, and redistributed
+under the terms of this license. Modifications to covered
+source files must remain available under the MPL 2.0
+when distributed.
+
+## Citation
+
+If you use OpenTrace in your research, teaching, or software
+development, please cite the software.
+
+Citation information is available in [CITATION.cff](CITATION.cff)
+and through the "Cite this repository" option on GitHub.
+
+When reporting research conducted with OpenTrace, we encourage
+users to specify the software version and assessment date to
+support reproducibility.
 
 ## Disclaimer
 
