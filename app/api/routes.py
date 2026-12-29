@@ -1,6 +1,6 @@
 """Define API endpoints for DOI validation and publication retrieval."""
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 
 from app.integrations.openalex import (
     DOIMismatchError,
@@ -14,6 +14,7 @@ from app.schemas.publication import (
 )
 from app.services.doi import normalize_doi
 from app.services.publication import get_publication
+from app.services.rate_limit import check_rate_limit
 
 
 # Group publication-related API endpoints.
@@ -39,9 +40,13 @@ def validate_doi(request: PublicationRequest) -> DOIResponse:
 @router.post("/search", response_model=PublicationResponse)
 async def search_publication(
     request: PublicationRequest,
+    http_request: Request,
     refresh: bool = False
 ) -> PublicationResponse:
-    """Retrieve publication information, optionally refreshing cached results."""
+    """Retrieve publication information within permitted request limits."""
+
+    # Enforce rate limits before accessing external services.
+    check_rate_limit(http_request, refresh)
 
     # Request a fresh assessment when explicitly requested.
     try:

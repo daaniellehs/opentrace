@@ -487,6 +487,15 @@ async function searchPublication(doi, refresh = false) {
             signal
         });
 
+        // Communicate request limits and remaining waiting time.
+        if (response.status === 429) {
+            const seconds = response.headers.get("Retry-After") || 60;
+
+            return showError(
+                `Too many requests. Please try again in ${seconds} seconds.`
+            );
+        }
+
         // Handle validation and retrieval errors.
         if (response.status === 422) {
             return showError(invalid);
