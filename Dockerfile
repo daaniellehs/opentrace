@@ -21,8 +21,10 @@ RUN useradd --create-home opentrace \
 # Copy the application source code.
 COPY app/ ./app/
 
-# Run the application without administrative privileges.
-USER opentrace
+# Start as root only to prepare the data volume; the entrypoint
+# switches to the opentrace user before running the application.
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/
+ENTRYPOINT ["docker-entrypoint.sh"]
 
 # Document the application port.
 EXPOSE 8000
