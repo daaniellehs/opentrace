@@ -8,8 +8,10 @@ import httpx
 
 from app.integrations.osf import (
     OSFError,
+    PAGE_LIMITS,
     fetch_listing,
     fetch_osf_resource,
+    warn_once,
 )
 from app.schemas.evidence import Evidence, Indicator
 from app.schemas.osf import OSFContainer, OSFDiscovery, OSFRegistration
@@ -297,6 +299,14 @@ def verified_evidence(
     return evidence
 
 
+def osf_allows_caching(osf: OSFDiscovery | None) -> bool:
+    """Cache only complete results or deliberate page limits."""
+
+    return osf is None or all(
+        warning in PAGE_LIMITS.values() for warning in osf.warnings
+    )
+
+
 def record_project(
     url: str,
     record: dict,
@@ -334,9 +344,7 @@ def record_project(
             result.linked_files[url] = path
 
         else:
-            result.warnings.append(
-                f"No file path found for {url}"
-            )
+            warn_once(result.warnings, "OSF did not provide a linked file's location.")
 
     # Preserve public registration information.
     else:
@@ -401,11 +409,11 @@ async def collect_osf(
             ):
                 raise
 
-            warnings.append(f"{url}: {error}")
+            warn_once(warnings, str(error))
             continue
 
         if not record:
-            warnings.append(f"No public record found for {url}")
+            warn_once(warnings, "A linked OSF record could not be found publicly.")
             continue
 
         project = record_project(url, record, result)
@@ -414,7 +422,7 @@ async def collect_osf(
             projects.add(project)
 
         else:
-            warnings.append(f"No linked project found for {url}")
+            warn_once(warnings, "OpenTrace could not identify a linked OSF project.")
 
     # Initialize unique project locations.
     nodes = {
@@ -478,7 +486,7 @@ def create_discovery(urls: list[str]) -> OSFDiscovery:
     """Initialize an OSF discovery record with unique URLs."""
 
     return OSFDiscovery(
-        urls=list(dict.fromkeys(urls)),
+        urls=list(dict.fromkeys(url.rstrip("/") for url in urls)),
         checked_at=datetime.now(timezone.utc),
     )
 
@@ -497,7 +505,7 @@ async def discover_outputs(
         await collect_osf(result, client)
 
     except OSFError as error:
-        result.warnings.append(str(error))
+        warn_once(result.warnings, str(error))
 
     # Preserve compatibility with existing exploration scripts.
     if registrations is not None:
@@ -538,7 +546,7 @@ async def inspect_osf(
         )
 
     except OSFError as error:
-        result.warnings.append(str(error))
+        warn_once(result.warnings, str(error))
 
     except (
         httpx.HTTPError,

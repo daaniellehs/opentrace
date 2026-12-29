@@ -6,24 +6,42 @@ from app.schemas.evidence import Evidence, Indicator, IndicatorAssessment
 from app.services.evidence_rules import (
     NEGATIVE_PATTERNS,
     OSF_URL_PATTERN,
-    POSITIVE_PATTERNS
+    POSITIVE_PATTERNS,
+    SUPPLEMENT_CAPTION,
 )
 
 
 def split_statements(text: str) -> list[str]:
-    """Separate manuscript text into individual statements."""
+    """Separate statements while preserving supplementary file descriptions."""
 
-    # Handle missing whitespace between extracted sentences.
-    statements = re.split(
-        r"(?<=[.!?])\s+(?=[A-Z])|(?<=[a-z.)][.!?])(?=[A-Z][a-z])|\n+",
-        text
-    )
+    statements = []
 
-    return [
-        statement.strip()
-        for statement in statements
-        if statement.strip()
-    ]
+    # Isolate supplementary captions before splitting sentences.
+    for index, section in enumerate(SUPPLEMENT_CAPTION.split(text)):
+
+        if not section.strip():
+            continue
+
+        # Preserve the supplementary identifier and description together.
+        if index % 2:
+            statements.append(section.strip())
+            continue
+
+        # Separate ordinary manuscript sentences.
+        sentences = re.split(
+            r"(?<=[.!?])\s+(?=[A-Z])|"
+            r"(?<=[a-z.)][.!?])(?=[A-Z][a-z])|\n+",
+            section
+        )
+
+        statements.extend(
+            sentence.strip()
+            for sentence in sentences
+            if sentence.strip()
+        )
+
+    return statements
+
 
 def extract_repository_urls(*texts: str | None) -> list[str]:
     """Extract unique, normalized OSF URLs across multiple sources."""

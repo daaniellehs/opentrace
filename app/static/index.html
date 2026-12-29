@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OpenTrace | Open Science Evidence Explorer</title>
+
+    <meta name="description"
+          content="Explore open science practices and their supporting evidence.">
+
+    <link rel="stylesheet" href="/static/styles.css">
+
+    <script src="/static/script.js" defer></script>
+</head>
+<footer class="site-footer">
+    <p>
+        OpenTrace was developed for educational purposes.
+        Assessments are automated and may be incomplete or inaccurate.
+        Please consult the original sources to verify findings.
+    </p>
+</footer>
+<body>
+
+    <!-- Website navigation -->
+    <header class="site-header">
+        <nav class="container navigation" aria-label="Main navigation">
+
+            <a href="/" class="logo">
+                Open<span>Trace</span>
+            </a>
+
+            <div class="navigation-links">
+                <a href="#how-it-works">How it works</a>
+                <a href="#about">About</a>
+
+                <a href="https://github.com/daaniellehs/opentrace"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Publication search -->
+        <section id="search-section" class="search-section">
+
+            <div class="search-content">
+
+                <div id="introduction">
+                    <h1>
+                        Trace the evidence
+                        for <span>open science.</span>
+                    </h1>
+
+                    <p>
+                        Enter a publication's DOI to explore its open
+                        science practices and inspect the sources
+                        behind each finding.
+                    </p>
+                </div>
+
+                <form id="search-form" novalidate>
+
+                    <label for="doi-input" class="visually-hidden">
+                        Publication DOI or DOI URL
+                    </label>
+
+                    <div class="search-bar">
+                        <input
+                            type="text"
+                            id="doi-input"
+                            name="doi"
+                            placeholder="Enter a DOI or DOI URL"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-describedby="error-message"
+                            required
+                        >
+
+                        <button type="submit" id="search-button">
+                            Search →
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Example publication -->
+                <div id="example-search">
+                    Try an example
+
+                    <button type="button" id="example-doi">
+                        10.1080/01639625.2025.2459699
+                    </button>
+                </div>
+
+                <!-- Validation and retrieval errors -->
+                <p id="error-message" role="alert" hidden></p>
+
+            </div>
+
+            <!-- Decorative homepage illustration -->
+            <div id="hero-illustration" aria-hidden="true"></div>
+
+        </section>
+
+        <!-- Retrieval progress -->
+        <section id="loading-section" role="status" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Retrieving publication and open science evidence...</p>
+        </section>
+
+        <!-- Publication results -->
+        <section id="results-section" hidden>
+
+            <!-- Bibliographic metadata -->
+            <article class="publication-details">
+
+                <p id="publication-type"></p>
+
+                <h2 id="publication-title" tabindex="-1"></h2>
+
+                <p id="publication-authors"></p>
+
+                <div class="publication-info">
+                    <strong id="publication-outlet"></strong>
+                    <span id="publication-year"></span>
+                </div>
+
+                <a id="publication-doi"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                </a>
+
+                <details class="abstract-section">
+                    <summary>Abstract</summary>
+                    <p id="publication-abstract"></p>
+                </details>
+
+                <p class="metadata-source">
+                    Publication details from
+                    <span id="publication-source"></span>
+                </p>
+
+            </article>
+
+            <!-- Open science evidence -->
+            <section class="evidence-section">
+
+                <div class="evidence-header">
+                    <h2>Open science practices</h2>
+
+                    <button type="button" id="expand-all">
+                        Expand all
+                    </button>
+                </div>
+
+                <div id="indicators"></div>
+
+                <div id="retrieval-limitations" hidden></div>
+
+            </section>
+
+        </section>
+
+        <!-- Reusable indicator structure -->
+        <template id="indicator-template">
+
+            <details class="indicator">
+
+                <summary>
+                    <span class="indicator-icon" aria-hidden="true"></span>
+                    <span class="indicator-name"></span>
+                    <span class="indicator-status"></span>
+                </summary>
+
+                <div class="indicator-content">
+                    <div class="evidence-items"></div>
+                    <div class="indicator-limitations"></div>
+                </div>
+
+            </details>
+
+        </template>
+
+        <!-- Explanatory information -->
+        <section id="how-it-works" class="information-section">
+
+            <h2>How it works</h2>
+
+            <p>
+                OpenTrace retrieves publication metadata, examines
+                available manuscripts, and identifies supporting
+                evidence from research repositories.
+            </p>
+
+        </section>
+
+        <section id="about" class="information-section">
+
+            <h2>About OpenTrace</h2>
+            <p>
+                OpenTrace was developed by Danielle Stibbe as an educational project to explore
+                research software development, automated evidence discovery,
+                and the assessment of open science practices. It is an
+                experimental tool and should not be used as a definitive
+                measure of research transparency or quality.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Website footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <span>OpenTrace · Open science evidence explorer</span>
+
+            <a href="#how-it-works">
+                How to interpret results
+            </a>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import re
 from datetime import datetime, timezone
 
 from pydantic import ValidationError
@@ -15,12 +16,12 @@ from app.integrations.openalex import (
     fetch_metadata,
     standardize_publication,
 )
-from app.schemas.evidence import Indicator
+from app.schemas.evidence import Evidence, Indicator
 from app.schemas.publication import PublicationResponse
 from app.services.doi import normalize_doi
 from app.services.evidence import classify_evidence, extract_evidence
 from app.services.manuscript import retrieve_manuscript
-from app.services.osf import inspect_osf, verified_evidence
+from app.services.osf import inspect_osf, osf_allows_caching, verified_evidence
 
 
 # Configure application logging.
@@ -37,25 +38,29 @@ INDICATORS: tuple[Indicator, ...] = (
 )
 
 
-async def get_publication(doi: str) -> PublicationResponse:
+async def get_publication(
+    doi: str,
+    refresh: bool = False
+) -> PublicationResponse:
     """Retrieve a cached publication or perform a fresh assessment."""
 
     # Validate and normalize the submitted DOI.
     normalized_doi = normalize_doi(doi)
 
-    # Check for an existing, unexpired publication.
-    try:
-        cached = await asyncio.to_thread(
-            get_cached_publication,
-            normalized_doi,
-        )
+    # Use cached results unless a fresh assessment is requested.
+    if not refresh:
+        try:
+            cached = await asyncio.to_thread(
+                get_cached_publication,
+                normalized_doi,
+            )
 
-        if cached is not None and cached.metadata.doi == normalized_doi:
-            logger.info("Publication retrieved from cache.")
-            return cached
+            if cached is not None and cached.metadata.doi == normalized_doi:
+                logger.info("Publication retrieved from cache.")
+                return cached
 
-    except (SQLAlchemyError, ValidationError, ValueError):
-        logger.warning("Cache lookup failed. Continuing retrieval.")
+        except (SQLAlchemyError, ValidationError, ValueError):
+            logger.warning("Cache lookup failed. Continuing retrieval.")
 
     # Retrieve and standardize publication metadata.
     metadata = await fetch_metadata(normalized_doi)
@@ -80,6 +85,27 @@ async def get_publication(doi: str) -> PublicationResponse:
     # Assess each indicator independently.
     for indicator in INDICATORS:
         evidence = []
+
+                # Identify registered reports explicitly labeled in the title.
+        if indicator == "registered_report" and publication.metadata.title:
+            title = publication.metadata.title
+
+            if re.search(
+                r"(?:^|[?:.!\u2013\u2014-])\s*(?:a\s+)?"
+                r"registered\s+report(?:\s+article)?[.!]?\s*$",
+                title,
+                re.IGNORECASE,
+            ):
+                evidence.append(
+                    Evidence(
+                        indicator=indicator,
+                        status="adoption_reported",
+                        statement=title,
+                        source="Title (OpenAlex)",
+                        source_url=f"https://doi.org/{normalized_doi}",
+                        retrieved_at=metadata_time,
+                    )
+                )
 
         # Extract evidence from the manuscript.
         if manuscript.text:
@@ -125,15 +151,12 @@ async def get_publication(doi: str) -> PublicationResponse:
 
         setattr(publication.evidence, indicator, assessment)
 
-    # Avoid caching temporary retrieval failures.
-    manuscript_failed = manuscript.status == "failed"
-    osf_failed = osf is not None and bool(osf.warnings)
-
-    if not manuscript_failed and not osf_failed:
+    # Keep deliberate inspection limits visible in cached results.
+    if manuscript.status != "failed" and osf_allows_caching(osf):
         try:
             await asyncio.to_thread(save_publication, publication)
 
         except SQLAlchemyError:
             logger.warning("Publication could not be cached.")
 
-    return publication  
+    return publication

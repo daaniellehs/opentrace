@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <!-- Open book -->
+    <path
+        fill="#142e44"
+        d="M2 21
+           Q14 21 29 32
+           V57
+           Q17 50 2 50Z
+
+           M35 49
+           Q47 41 62 40
+           V50
+           Q47 50 35 57Z"
+    />
+
+    <!-- Turning page and tracing arrow -->
+    <path
+        fill="#007c74"
+        d="M35 44
+           Q46 36 59 35
+           V26
+           Q46 27 35 36Z
+
+           M35 30
+           Q44 22 51 21
+           L53 26
+           L63 9
+           L43 8
+           L47 13
+           Q39 18 35 30Z"
+    />
+
+    <!-- Upper left page -->
+    <path
+        fill="#008c81"
+        d="M9 10
+           Q23 14 29 27
+           Q16 18 9 17Z"
+    />
+
+</svg>

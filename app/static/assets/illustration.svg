@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 510 480">
+
+    <!-- Background dot pattern -->
+    <defs>
+        <pattern id="grid"
+                 width="17"
+                 height="17"
+                 patternUnits="userSpaceOnUse">
+
+            <circle cx="2" cy="2" r="1" fill="#98c9bf"/>
+
+        </pattern>
+    </defs>
+
+    <g transform="translate(255 240)">
+
+        <!-- Background circles -->
+        <circle r="221" fill="url(#grid)" opacity="0.55"/>
+        <circle r="145" fill="#dbf2ed"/>
+
+        <g stroke="#75b9ae" fill="none">
+            <circle r="192" stroke-dasharray="4 6"/>
+            <circle r="144"/>
+            <circle r="119"/>
+        </g>
+
+        <!-- Connections between publication and research outputs -->
+        <g stroke="#2b948e" stroke-width="1.6">
+            <path d="M0 0 L-144 -119"/>
+            <path d="M0 0 L69 -177"/>
+            <path d="M0 0 L190 -9"/>
+            <path d="M0 0 L110 153"/>
+            <path d="M0 0 L-117 147"/>
+            <path d="M0 0 L-190 17"/>
+        </g>
+
+        <!-- Research output icons -->
+        <g fill="#ffffff" stroke="#84beb5">
+            <circle cx="-144" cy="-119" r="32"/>
+            <circle cx="69" cy="-177" r="32"/>
+            <circle cx="190" cy="-9" r="32"/>
+            <circle cx="110" cy="153" r="32"/>
+            <circle cx="-117" cy="147" r="32"/>
+            <circle cx="-190" cy="17" r="32"/>
+        </g>
+
+        <g fill="none"
+           stroke="#087d75"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <!-- Open access -->
+            <g transform="translate(-156 -131)">
+                <path d="M6 10V7 A6 6 0 0 1 18 7"/>
+                <rect x="4" y="10" width="16" height="12" rx="2"/>
+                <path d="M12 14V18"/>
+            </g>
+
+            <!-- Preregistration -->
+            <g transform="translate(57 -189)">
+                <path d="M9 5H5V21H19V5H15"/>
+                <rect x="9" y="2" width="6" height="5" rx="1"/>
+                <path d="M8 14L11 17L16 11"/>
+            </g>
+
+            <!-- Open data -->
+            <g transform="translate(178 -21)">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5V19 A9 3 0 0 0 21 19V5"/>
+                <path d="M3 12 A9 3 0 0 0 21 12"/>
+            </g>
+
+            <!-- Open code -->
+            <g transform="translate(98 141)">
+                <path d="M7 6L1 12L7 18"/>
+                <path d="M17 6L23 12L17 18"/>
+                <path d="M14 3L10 21"/>
+            </g>
+
+            <!-- Open materials -->
+            <g transform="translate(-129 135)">
+                <path d="M2 5H10L12 8H22V20H2Z"/>
+                <path d="M2 11H22"/>
+            </g>
+
+            <!-- Preprint -->
+            <g transform="translate(-202 5)">
+                <path d="M6 18H3V3H15V6"/>
+                <rect x="7" y="7" width="13" height="15"/>
+                <path d="M10 12H17M10 16H15"/>
+            </g>
+
+        </g>
+
+        <!-- Central publication -->
+        <g transform="rotate(-9)">
+
+            <rect x="-63" y="-89"
+                  width="137" height="179"
+                  rx="10" fill="#108c82"/>
+
+            <rect x="-76" y="-99"
+                  width="137" height="179"
+                  rx="10" fill="white"
+                  stroke="#193d51" stroke-width="2"/>
+
+            <!-- Publication title -->
+            <path stroke="#173b52"
+                  stroke-width="7"
+                  d="M-55 -72H40 M-55 -57H9"/>
+
+            <!-- Publication text -->
+            <path stroke="#accac8"
+                  stroke-width="4"
+                  d="M-55 -33H39 M-55 -21H39
+                     M-55 -9H21 M-55 40H38 M-55 52H12"/>
+
+            <!-- Highlighted evidence -->
+            <rect x="-55" y="6"
+                  width="89" height="17"
+                  fill="#a2e8d3"/>
+
+            <path stroke="#00736a"
+                  stroke-width="4"
+                  d="M-50 14H28"/>
+
+        </g>
+
+        <!-- Verification symbol -->
+        <circle cx="62" cy="57" r="38"
+                stroke="white"
+                stroke-width="6"
+                fill="#007c74"/>
+
+        <path d="M46 57L57 68L79 33"
+              transform="translate(0 5)"
+              stroke="white"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"/>
+
+    </g>
+</svg>
