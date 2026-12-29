@@ -60,6 +60,27 @@ jobs:
           docker compose exec -T opentrace \
             test -s /data/opentrace.db
 
+      - name: Verify database persistence
+        run: |
+          docker compose exec -T opentrace python - <<'PY'
+          import sqlite3
+
+          with sqlite3.connect("/data/opentrace.db") as db:
+              db.execute("CREATE TABLE persistence_test (value TEXT)")
+              db.execute("INSERT INTO persistence_test VALUES ('preserved')")
+          PY
+
+          docker compose up -d --force-recreate --wait --wait-timeout 90
+
+          docker compose exec -T opentrace python - <<'PY'
+          import sqlite3
+
+          with sqlite3.connect("/data/opentrace.db") as db:
+              result = db.execute("SELECT value FROM persistence_test").fetchone()
+              assert result == ("preserved",)
+              db.execute("DROP TABLE persistence_test")
+          PY
+
       - name: Display container logs on failure
         if: failure()
         run: docker compose logs
