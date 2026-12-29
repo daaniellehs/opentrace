@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  If you use OpenTrace in your research, teaching, or
+  software development, please cite this software using
+  the information below.
+
+title: "OpenTrace: Open Science Evidence Explorer"
+
+type: software
+
+authors:
+  - family-names: "Stibbe"
+    given-names: "Danielle"
+    orcid: "https://orcid.org/0000-0002-7834-495X"
+
+repository-code: "https://github.com/daaniellehs/opentrace"
+
+license: MPL-2.0
+
+abstract: >-
+  OpenTrace identifies publicly available evidence of
+  open science practices associated with academic
+  publications through bibliographic metadata,
+  manuscript analysis, and research repository inspection.
+
+keywords:
+  - open science
+  - research transparency
+  - reproducibility
+  - meta-science
+  - research software
+  - evidence discovery
