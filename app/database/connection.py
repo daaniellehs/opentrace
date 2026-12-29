@@ -1,5 +1,6 @@
 """Configure the SQLite database and SQLAlchemy sessions."""
 
+import os
 import sqlite3
 from pathlib import Path
 
@@ -7,8 +8,13 @@ from sqlalchemy import URL, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
-# Store the database in the project root.
-DATABASE_PATH = Path(__file__).resolve().parents[2] / "opentrace.db"
+# Use configured database storage or default to the project root.
+DATABASE_PATH = Path(
+    os.getenv(
+        "DATABASE_PATH",
+        str(Path(__file__).resolve().parents[2] / "opentrace.db")
+    )
+)
 
 DATABASE_URL = URL.create(
     "sqlite",

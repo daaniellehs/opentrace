@@ -1,0 +1,39 @@
+# Version control
+.git
+.github
+.gitignore
+
+# Virtual environments
+.venv
+venv
+
+# Python caches
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Credentials and local configuration
+.env
+.env.*
+.vscode
+
+# Local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Development resources
+tests
+experiments
+docs
+
+# Manuscripts
+*.pdf
+
+# Build artifacts
+build
+dist
+*.egg-info
